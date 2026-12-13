@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>David Obi portfolio</title>
+<meta name="description" content="David Obi: electrical and electronic engineering student at KNUST working toward stable, reliable electricity for Africa’s industries. Projects, YouTube, certifications and CV."/>
+<meta name="claude:search" content="Personal portfolio of an electrical engineering student focused on reliable energy for Africa, using data and machine learning as tools: projects built and in progress with YouTube build videos, a YouTube channel section, skills, certifications, CV and a contact form. Warm cream page, Geist type with serif italic accents, deep green accent, double-border cards."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f4efe6;--bg2:#efe9dd;--paper:#fbf8f2;--ink:#151310;--ink2:#38332c;--muted:#6c655a;--dim:#9a9284;
+  --line:rgba(21,19,16,.10);--line2:rgba(21,19,16,.16);
+  --accent:#1f5c46;--accent-2:#2c7a5d;--tint:rgba(31,92,70,.08);--tint2:rgba(31,92,70,.18);
+  --red:#b4412f;
+  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:22px;--r-in:17px;
+  --shadow:0 1px 2px rgba(21,19,16,.04),0 14px 34px -18px rgba(21,19,16,.22);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink2);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(31,92,70,.07),transparent 60%),
+  radial-gradient(700px 420px at -10% 30%,rgba(167,119,58,.06),transparent 60%)}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--tint2);color:var(--ink)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* progress */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;
+  background:rgba(251,248,242,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 30px -16px rgba(21,19,16,.35);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--muted);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s}
+.nav a:hover{color:var(--ink);background:rgba(21,19,16,.05)}
+.nav a.active{color:var(--ink);background:rgba(21,19,16,.07)}
+.nav a.nav-cta{background:var(--ink);color:var(--paper);margin-left:4px}
+.nav a.nav-cta:hover{background:var(--accent)}
+
+/* bezel: the premium double border */
+.bz{border-radius:var(--r);padding:5px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(21,19,16,.025));border:1px solid var(--line2);box-shadow:var(--shadow);position:relative}
+.bz>.core{border-radius:var(--r-in);background:var(--paper);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.95);height:100%;position:relative;overflow:hidden}
+.bz.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.bz.lift:hover{transform:translateY(-3px);border-color:var(--tint2);box-shadow:0 1px 2px rgba(21,19,16,.05),0 22px 44px -22px rgba(31,92,70,.38)}
+
+/* type */
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.label .n{color:var(--accent)}
+.label::after{content:"";flex:0 0 36px;height:1px;background:var(--line2)}
+h1,h2,h3{color:var(--ink);font-weight:560;letter-spacing:-.03em;line-height:1.08}
+h1 em,h2 em,h3 em,.em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em;color:var(--accent)}
+.section{padding:120px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(32px,4vw,48px);margin-top:14px;max-width:16ch}
+.sec-head p{max-width:420px;color:var(--muted);font-size:15.5px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:540;text-decoration:none;padding:12px 20px;border-radius:999px;transition:all .2s;border:1px solid transparent;line-height:1}
+.btn-ink{background:var(--ink);color:var(--paper);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -10px rgba(21,19,16,.6)}
+.btn-ink:hover{background:var(--accent)}
+.btn-line{border-color:var(--line2);color:var(--ink);background:rgba(255,255,255,.4)}
+.btn-line:hover{border-color:var(--ink)}
+.btn svg{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;color:var(--ink2);padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.5);white-space:nowrap}
+
+/* hero */
+.hero{padding:150px 0 0;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.5)}
+.hero .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.hero h1{font-size:clamp(58px,8.4vw,116px);font-weight:600;letter-spacing:-.05em;line-height:.92;color:var(--ink)}
+.hero h1 em{letter-spacing:-.02em;padding-right:.04em}
+.hero .tagline{font-size:clamp(21px,2.3vw,28px);font-weight:450;color:var(--ink2);letter-spacing:-.022em;line-height:1.3;max-width:26ch;margin-top:26px}
+.hero .tagline em{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:400;font-size:1.08em;letter-spacing:-.005em}
+.hero .intro{font-size:17px;color:var(--muted);max-width:52ch;margin-top:18px}
+.hero .rule{width:56px;height:2px;background:var(--accent);border-radius:2px;margin:28px 0 0}
+.hero .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap;align-items:center}
+.socials{display:flex;gap:6px;margin-left:6px}
+.socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink2);transition:all .2s;background:rgba(255,255,255,.4)}
+.socials a:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.socials svg{width:16px;height:16px}
+.portrait{width:100%;max-width:370px;justify-self:end;position:relative;padding:18px 18px 30px 0}
+.portrait .back{position:absolute;inset:34px 0 8px 30px;border-radius:34px;background:linear-gradient(160deg,var(--tint2),rgba(167,119,58,.14));border:1px solid var(--line);transform:rotate(3.5deg)}
+.portrait .frame{position:relative;border-radius:34px;padding:9px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(239,233,221,.9));box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(21,19,16,.05),0 30px 60px -28px rgba(21,19,16,.45)}
+.portrait .frame::before{content:"";position:absolute;inset:0;border-radius:34px;padding:1.2px;background:conic-gradient(from 200deg,var(--accent),#c9a46a 25%,rgba(255,255,255,.2) 45%,rgba(21,19,16,.12) 70%,var(--accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.portrait .core{position:relative;border-radius:26px;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 15%,#efe6d4,#d6cab3);box-shadow:inset 0 0 0 1px rgba(21,19,16,.1)}
+.portrait .core::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 30%,transparent 70%,rgba(21,19,16,.18));pointer-events:none}
+.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.portrait .mono-mark{font-family:var(--serif);font-style:italic;font-size:120px;color:rgba(21,19,16,.2);line-height:1}
+.portrait .tick{position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;border-width:0;opacity:.85}
+.portrait .tick.a{top:-7px;left:-7px;border-top-width:2px;border-left-width:2px;border-top-left-radius:10px}
+.portrait .tick.b{top:-7px;right:-7px;border-top-width:2px;border-right-width:2px;border-top-right-radius:10px}
+.portrait .tick.c{bottom:-7px;left:-7px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:10px}
+.portrait .tick.d{bottom:-7px;right:-7px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:10px}
+.portrait .badge{position:absolute;left:-22px;bottom:4px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;text-decoration:none;background:rgba(251,248,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,0 14px 30px -14px rgba(21,19,16,.45);z-index:2}
+.portrait .badge .ic{width:30px;height:30px;border-radius:50%;background:#e1352b;display:grid;place-items:center}
+.portrait .badge .ic svg{width:14px;height:14px;fill:#fff}
+.portrait .badge b{display:block;font-size:13px;font-weight:560;color:var(--ink);line-height:1.15}
+.portrait .badge small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.2}
+.portrait .cap{display:flex;justify-content:space-between;margin-top:14px;padding:0 6px}
+.facts{margin-top:72px}
+.facts .core{display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
+.fact{padding:26px 26px 24px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact .v{font-size:clamp(28px,3vw,38px);font-weight:560;color:var(--ink);letter-spacing:-.035em;line-height:1}
+.fact .l{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.about-body{font-size:19px;line-height:1.6;color:var(--ink2)}
+.focus{display:grid;gap:12px}
+.focus .core{padding:22px 24px}
+.focus h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px;display:flex;gap:12px;align-items:baseline}
+.focus h3 .mono{color:var(--accent)}
+.focus p{font-size:15px;color:var(--muted)}
+
+/* work */
+.subhead{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;gap:16px}
+.subhead h3{font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;letter-spacing:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card .core{display:flex;flex-direction:column}
+.card .body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.card h4{font-size:20px;color:var(--ink);letter-spacing:-.025em;line-height:1.2;margin:10px 0 10px;font-weight:560}
+.card p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags .chip{font-size:11.5px;padding:3px 9px;font-family:var(--mono);color:var(--muted)}
+.links{display:flex;gap:16px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+.links a{font-size:13.5px;font-weight:540;color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;border-bottom:1px solid var(--line2);padding-bottom:2px}
+.links a:hover{border-color:var(--ink)}
+.media{position:relative;aspect-ratio:16/9;background:#1a1815;cursor:pointer;overflow:hidden;border-bottom:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:.92}
+.media:hover img{transform:scale(1.04);opacity:1}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:54px;height:54px;border-radius:50%;background:rgba(251,248,242,.92);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:transform .2s}
+.media:hover .play span{transform:scale(1.08)}
+.play svg{width:18px;height:18px;margin-left:3px;fill:var(--ink)}
+.vbadge{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px;backdrop-filter:blur(6px)}
+.more-row{display:flex;justify-content:center;margin-top:22px}
+.hide{display:none!important}
+
+.building .core{padding:6px 0}
+.brow{display:grid;grid-template-columns:auto 1fr auto;gap:22px;padding:22px 24px;border-top:1px solid var(--line);align-items:start}
+.brow:first-child{border-top:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--tint);border:1px solid var(--tint2);padding:4px 10px;border-radius:999px;white-space:nowrap;margin-top:3px}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,92,70,.45)}70%{box-shadow:0 0 0 7px rgba(31,92,70,0)}100%{box-shadow:0 0 0 0 rgba(31,92,70,0)}}
+.brow h4{font-size:19px;color:var(--ink);letter-spacing:-.02em;font-weight:560;line-height:1.25}
+.brow .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.brow p{font-size:14.5px;color:var(--muted);margin-top:6px;max-width:62ch}
+.brow .next{font-size:14px;color:var(--ink2);margin-top:10px;display:flex;gap:8px}
+.brow .next b{font-weight:560;color:var(--ink)}
+.brow .tags{margin-top:12px}
+.brow .thumb{width:190px;border-radius:12px;overflow:hidden;border:1px solid var(--line2)}
+.brow .thumb .media{border:0}
+
+/* labs */
+.labs{margin-top:120px;background:var(--ink);color:#d9d2c4;border-radius:32px;padding:72px 56px;position:relative;overflow:hidden;border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(21,19,16,.6)}
+.labs::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0%,rgba(44,122,93,.35),transparent 60%);pointer-events:none}
+.labs .label{color:#a49c8e}.labs .label::after{background:rgba(255,255,255,.16)}.labs .label .n{color:#7fc4a6}
+.labs h2{color:#f6f1e7;font-size:clamp(34px,4.4vw,54px);margin-top:14px}
+.labs h2 em{color:#9fd6bd}
+.labs .lead{max-width:560px;margin-top:16px;font-size:16.5px;color:#bdb5a7}
+.labs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative}
+.btn-yt{background:#f6f1e7;color:var(--ink)}
+.btn-yt:hover{background:#fff}
+.btn-yt svg{fill:#e1352b}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;position:relative}
+.vcard{border-radius:18px;padding:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:border-color .3s,transform .3s}
+.vcard:hover{border-color:rgba(159,214,189,.45);transform:translateY(-3px)}
+.vcard .media{border-radius:13px;border:0}
+.vcard .t{color:#f1ebdf;font-size:15px;font-weight:520;line-height:1.35;padding:12px 8px 4px;letter-spacing:-.01em}
+.vcard .d{font-family:var(--mono);font-size:11.5px;color:#8f877a;padding:0 8px 8px}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;position:relative}
+.series>div{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;background:rgba(255,255,255,.03)}
+.series h4{color:#f1ebdf;font-size:18px;font-weight:540;letter-spacing:-.02em;margin-bottom:6px}
+.series p{font-size:14.5px;color:#a9a193}
+
+/* skills */
+.skills .core{padding:6px 26px}
+.srow{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.srow:first-child{border-top:0}
+.srow .g{font-weight:560;color:var(--ink);font-size:15.5px}
+.srow .items{display:flex;flex-wrap:wrap;gap:7px}
+
+/* certs */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cert .core{display:flex;gap:18px;padding:20px 22px;align-items:flex-start}
+.logo{flex:0 0 52px;height:52px;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(160deg,#fff,#f0eadf);display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--accent);overflow:hidden;position:relative}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
+.cert h4{font-size:16.5px;color:var(--ink);font-weight:560;letter-spacing:-.015em;line-height:1.3}
+.cert .iss{font-size:14px;color:var(--ink2);margin-top:3px}
+.cert .meta{margin-top:8px}
+.cert .links{padding-top:10px}
+
+/* cv */
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cv-col .core{padding:26px}
+.cv-col h3{font-size:14px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.tl{position:relative;padding:18px 0 4px 22px;border-left:1px solid var(--line2);margin-left:4px}
+.tl::before{content:"";position:absolute;left:-5px;top:25px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.tl h4{font-size:17px;color:var(--ink);font-weight:560;letter-spacing:-.015em;line-height:1.3}
+.tl .at{font-size:14.5px;color:var(--ink2);margin-top:2px}
+.tl .when{margin-top:4px}
+.tl p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.cv-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* contact */
+.contact .core{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.contact .left{padding:44px;border-right:1px solid var(--line)}
+.contact .left h2{font-size:clamp(34px,4vw,50px)}
+.contact .left p{color:var(--muted);margin-top:16px;max-width:38ch}
+.clist{margin-top:30px;display:grid;gap:2px}
+.clist a,.clist div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14.5px}
+.clist span:first-child{color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.clist span:last-child{color:var(--ink);font-weight:520}
+.clist a:hover span:last-child{color:var(--accent)}
+.contact form{padding:44px;display:grid;gap:12px;align-content:start}
+.field{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+textarea.field{min-height:150px;resize:vertical}
+.field.bad{border-color:var(--red)}
+
+footer{margin-top:110px;border-top:1px solid var(--line);padding:30px 0 40px;position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{font-size:13.5px;color:var(--muted);text-decoration:none;margin-left:18px}
+footer a:hover{color:var(--ink)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(21,19,16,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal .box{width:min(920px,100%)}
+.modal .core{background:#0f0e0c;border-color:#000}
+.modal .vhead{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 18px;color:#e9e2d4;font-size:14.5px;font-weight:520;gap:12px}
+.modal .x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);color:#e9e2d4;flex:0 0 auto}
+.modal iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.modal .others{display:flex;gap:10px;padding:12px;overflow-x:auto}
+.modal .others button{flex:0 0 150px;text-align:left;color:#cfc7b8;font-size:12px;line-height:1.35}
+.modal .others img{border-radius:8px;margin-bottom:6px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.login .box{width:min(400px,100%)}
+.login .core{background:var(--paper);padding:28px}
+.login h3{font-size:22px;margin-bottom:6px}
+.login p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.login .err{color:var(--red);font-size:13px;margin-top:8px;display:none}
+.login .row{display:flex;gap:10px;margin-top:16px}
+.login .row .btn{flex:1;justify-content:center}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:14px;padding:11px 18px;border-radius:999px;z-index:120;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:tin .25s ease}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* edit mode */
+.edit-only{display:none!important}
+body.editing .edit-only{display:revert!important}
+body.editing .view-only{display:none!important}
+body.editing [data-k]:not(input):not(select){outline:1px dashed rgba(31,92,70,.45);outline-offset:3px;border-radius:4px;cursor:text;min-width:20px}
+body.editing [data-k]:not(input):focus{outline:2px solid var(--accent);background:rgba(31,92,70,.05)}
+body.editing [data-k]:empty::before{content:attr(data-ph);color:var(--dim)}
+.ed-panel{margin-top:14px;padding:12px;border:1px dashed var(--tint2);border-radius:12px;background:var(--tint);display:grid;gap:8px}
+.ed-panel label{font-family:var(--mono);font-size:11px;color:var(--muted);display:grid;gap:4px}
+.ed-panel input,.ed-panel select{font:inherit;font-size:13px;padding:7px 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--ink);width:100%}
+.labs .ed-panel{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.labs .ed-panel label{color:#a49c8e}
+.tools{display:flex;gap:4px;flex-wrap:wrap}
+.tools button{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:7px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.tools button:hover{border-color:var(--ink)}
+.tools button.del{color:var(--red)}
+.add{font-family:var(--mono);font-size:12px;padding:9px 14px;border-radius:999px;border:1px dashed var(--accent);color:var(--accent);background:var(--tint);margin-top:14px}
+body.editing .logo,body.editing .portrait .core{cursor:pointer}
+.hud{position:fixed;right:18px;bottom:18px;z-index:90;width:270px;display:none}
+body.editing .hud{display:block}
+.hud .core{padding:16px;display:grid;gap:10px}
+.hud .t{font-family:var(--mono);font-size:12px;color:var(--accent);display:flex;justify-content:space-between}
+.hud .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hud .btns button{font-size:12.5px;font-weight:520;padding:8px;border-radius:10px;border:1px solid var(--line2);background:#fff}
+.hud .btns button.p{background:var(--ink);color:var(--paper);border-color:var(--ink);grid-column:span 2}
+.hud .sw{display:flex;gap:6px;align-items:center}
+.hud .sw button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.hud .hint{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* responsive */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:120px}
+  .portrait{justify-self:start;max-width:320px;margin-left:22px}
+  .grid3,.vgrid{grid-template-columns:1fr 1fr}
+  .about-grid,.cv-grid,.contact .core{grid-template-columns:1fr}
+  .contact .left{border-right:0;border-bottom:1px solid var(--line)}
+  .facts .core{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts[data-n="3"] .core{grid-template-columns:repeat(3,1fr)}
+  .facts[data-n="3"] .fact:nth-child(3){border-left:1px solid var(--line)}
+  .facts[data-n="3"] .fact:nth-child(n+3){border-top:0}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .section{padding-top:88px}
+  .grid3,.vgrid,.grid2,.series{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr;gap:10px}
+  .brow{grid-template-columns:1fr;gap:12px}
+  .brow .thumb{width:100%}
+  .labs{padding:48px 22px;border-radius:24px}
+  .contact .left,.contact form{padding:28px}
+  .hero h1{font-size:54px}
+  .hud{left:12px;right:12px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.labs-about{white-space:normal}
+.ed-panel .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfc8bb;flex-direction:row!important}
+.ed-panel .chk input{width:auto!important;margin-top:3px}
+body.editing .portrait .badge{pointer-events:none;opacity:.6}
+@media(max-width:640px){.facts[data-n="3"] .core{grid-template-columns:1fr}.facts[data-n="3"] .fact{border-left:0!important}.facts[data-n="3"] .fact+.fact{border-top:1px solid var(--line)!important}.portrait .badge{left:-10px}.portrait .back{inset:26px 0 8px 22px}}
+
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#labs">YouTube</a>
+  <a href="#skills">Skills</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#cv">CV</a>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="hero"></header>
+  <div class="bz facts rv" id="facts"></div>
+  <section class="section" id="about" data-nav></section>
+  <section class="section" id="work" data-nav></section>
+  <section class="labs rv" id="labs" data-nav></section>
+  <section class="section" id="skills" data-nav></section>
+  <section class="section" id="certifications" data-nav></section>
+  <section class="section" id="cv" data-nav></section>
+  <section class="section" id="contact" data-nav></section>
+</main>
+
+<footer><div class="wrap"><span class="mono" id="footName"></span><span><a href="#hero">Back to top</a></span></div></footer>
+
+<div class="modal" id="vmodal" onclick="if(event.target===this)closeVideos()">
+  <div class="box bz"><div class="core">
+    <div class="vhead"><span id="vtitle"></span><button type="button" class="x" onclick="closeVideos()" aria-label="Close">&#x2715;</button></div>
+    <iframe id="vframe" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="others" id="vothers"></div>
+  </div></div>
+</div>
+
+<div class="modal login" id="login" onclick="if(event.target===this)closeLogin()">
+  <div class="box bz"><div class="core">
+    <h3>Sign in</h3>
+    <p>Enter your password.</p>
+    <input class="field" type="password" id="pw" autocomplete="current-password" onkeydown="if(event.key==='Enter')tryLogin()"/>
+    <div class="err" id="pwErr">That password didn't work.</div>
+    <div class="row"><button type="button" class="btn btn-ink" id="pwBtn" onclick="tryLogin()">Continue</button><button type="button" class="btn btn-line" onclick="closeLogin()">Cancel</button></div>
+  </div></div>
+</div>
+
+<div class="hud bz"><div class="core">
+  <div class="t"><span>Editing</span><span>Ctrl+S saves</span></div>
+  <div class="btns">
+    <button type="button" class="p" onclick="saveAndExit()">Save &amp; finish</button>
+    <button type="button" onclick="saveOnly()">Save</button>
+    <button type="button" onclick="undo()">Undo</button>
+    <button type="button" onclick="downloadBackup()">Backup</button>
+    <button type="button" onclick="discard()">Discard</button>
+  </div>
+  <div class="sw"><span class="mono">Accent</span>
+    <button type="button" style="background:#1f5c46" onclick="setAccent('#1f5c46')" aria-label="Forest"></button>
+    <button type="button" style="background:#0f6b6b" onclick="setAccent('#0f6b6b')" aria-label="Teal"></button>
+    <button type="button" style="background:#26407a" onclick="setAccent('#26407a')" aria-label="Ink blue"></button>
+    <button type="button" style="background:#6b3a5b" onclick="setAccent('#6b3a5b')" aria-label="Plum"></button>
+    <button type="button" style="background:#9a6a2c" onclick="setAccent('#9a6a2c')" aria-label="Brass"></button>
+  </div>
+  <div class="hint">Put *stars* round words to make them the italic accent.</div>
+</div></div>
+
+<input type="file" id="filePick" accept="image/*" hidden/>
+<script>
+/* ============================================================
+   Portfolio — content lives in one object (S). The page is drawn
+   from it, edit mode writes back into it, and Firebase stores it.
+   ============================================================ */
+
+const DEFAULT = {
+  _v: 2,
+  settings: { accent: '#1f5c46', builtVisible: 3, youtubeHandle: 'obislab', youtubeChannelId: '' },
+  hero: {
+    eyebrow: '',
+    name: 'David *Obi*',
+    headline: 'Working toward *stable, reliable electricity* for Africa’s industries.',
+    intro: 'Third-year Electrical and Electronic Engineering student at KNUST with first-class standing. Energy is my field. I use data analytics to see what a problem is really saying, and machine learning to get more done, and I share what I learn on my YouTube channel, Obi’s Labs.',
+    photo: '', caption: '', monogram: 'DO'
+  },
+  facts: [
+    { value: '1st', label: 'class standing in Electrical and Electronic Engineering' },
+    { value: '4', label: 'professional certifications' },
+    { value: '2028', label: 'expected graduation from KNUST' }
+  ],
+  links: { github: 'https://github.com/davecobi1', linkedin: 'https://www.linkedin.com/in/davecobi1', youtube: 'https://www.youtube.com/@obislab', email: '', cv: '' },
+  about: {
+    title: 'Energy for Africa’s *industrial rise*',
+    body: 'I believe Africa can become one of the strongest continents in the world: stable, and sufficient on its own. That takes infrastructure, and one of the most important pieces is energy. Because of my field, that’s where my work goes: stable, reliable power for industry. A degree alone won’t get me there, so alongside electrical engineering I’m learning data analytics, to find the insight in a problem, and machine learning, to make myself far more productive. In time I want to build products and companies that give Africa electricity it can depend on, and make the world a better place along the way.',
+    focus: [
+      { title: 'Electrical energy', body: 'The core of my work. Power electronics, electrical machines and electromagnetic fields at KNUST: the groundwork for power that industry can rely on.' },
+      { title: 'Data analytics', body: 'Cleaning and exploring real data in Python, pandas and SQL to see what is really happening in a problem, before deciding what to build.' },
+      { title: 'Machine learning', body: 'Models that take routine work off my hands, starting with forecasting hourly electricity demand in my AI in Electrical Engineering course.' }
+    ]
+  },
+  work: { title: 'Things I’ve *built*, and what’s on the bench', intro: 'Every project links to its code or write-up. When I post a build video on YouTube, it shows up on the project by itself.' },
+  built: [
+    { category: 'Python · Web scraping', title: 'Books to Scrape web scraper', summary: 'A scraper that pages through books.toscrape.com and saves each book’s title, rating, price and availability to CSV, with retry logic, UTF-8 handling and clean price and rating parsing.', tags: 'Python, requests, BeautifulSoup, pandas', repo: '', demo: '', video: '', ytTag: '#bookscraper', next: '' },
+    { category: 'Digital electronics · Hardware', title: 'Modulo-14 counter', summary: 'A synchronous counter designed with JK flip-flops that counts from 0 to 13 and drives two 7-segment displays, built for my digital systems course.', tags: 'JK flip-flops, Sequential logic, 7-segment displays', repo: '', demo: '', video: '', ytTag: '#mod14counter', next: '' },
+    { category: 'Data analysis · Course project', title: 'CoffeeKing market analysis', summary: 'Analysed the Yelp Nashville dataset for a fictional coffee-shop client, and took the project through every milestone to a final presentation.', tags: 'Data analysis, Yelp dataset, Presentation', repo: '', demo: '', video: '', ytTag: '#coffeeking', next: '' }
+  ],
+  building: [
+    { category: 'Machine learning · Group project', title: 'Hourly electricity load forecasting', summary: 'Forecasting hourly electricity demand from real grid data with my AI in Electrical Engineering course group.', tags: 'Python, Time series, Regression', repo: '', demo: '', video: '', ytTag: '#loadforecast', next: 'Settle on a real hourly load dataset and set a baseline model.' },
+    { category: 'Deep learning · Group project', title: 'Image recognition model', summary: 'Our second group project for the same course: a deep-learning model that recognises images.', tags: 'Deep learning, Computer vision', repo: '', demo: '', video: '', ytTag: '#imagerecognition', next: 'Pick the problem and the dataset.' }
+  ],
+  labs: {
+    title: 'Obi’s *Labs*',
+    body: 'My YouTube channel on programming, AI and electrical engineering: understanding how things work, building useful projects, and applying technology to real problems.',
+    useChannelAbout: true,
+    series: []
+  },
+  skills: [
+    { group: 'Languages & data', items: 'Python, SQL, pandas, Matplotlib, seaborn, Tableau Public' },
+    { group: 'Machine learning', items: 'scikit-learn, Google Colab' },
+    { group: 'Engineering', items: 'Digital logic design, Power electronics, Electrical machines, Electromagnetic fields' },
+    { group: 'Tools', items: 'Git & GitHub, VS Code, requests, BeautifulSoup, OBS, DaVinci Resolve, Canva' }
+  ],
+  certs: [
+    { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '' },
+    { name: 'Google Data Analytics Professional Certificate', issuer: 'Google', date: 'Jul 2026', credId: 'ABCY9Y7R74Q8', url: '', mark: 'G', logo: '' },
+    { name: 'Learn SQL Basics for Data Science Specialization', issuer: 'University of California, Davis', date: 'May 2026', credId: '9DLFVHABHLT2', url: '', mark: 'UC', logo: '' },
+    { name: 'Python for Everybody Specialization', issuer: 'University of Michigan', date: 'Feb 2026', credId: 'XCU9QALIKSHL', url: '', mark: 'UM', logo: '' }
+  ],
+  education: [
+    { title: 'BSc Electrical and Electronic Engineering', place: 'Kwame Nkrumah University of Science and Technology, Kumasi', when: '2025 – 2028', body: 'First-class standing. Coursework in power electronics, electrical machines, digital systems, electromagnetic fields and AI in electrical engineering.' }
+  ],
+  experience: [
+    { title: 'GCI World, April 2026 cohort', place: 'Matsuo-Iwasawa Lab, University of Tokyo · Remote', when: 'Apr – Jul 2026', body: 'Selected participant. Applied AI and data science to real-world business challenges and earned a certificate of completion.' }
+  ],
+  contact: { title: 'Let’s *build* something.', body: 'Have a project, a role or a collaboration in mind? Send me a message and I’ll reply by email.', location: 'Ghana' },
+  footer: { name: 'David Obi' }
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const emph = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+const safeUrl = u => { u = String(u || '').trim(); return /^(https?:|mailto:)/i.test(u) ? u : ''; };
+function getK(o, k) { return k.split('.').reduce((a, p) => (a == null ? a : a[p]), o); }
+function setK(o, k, v) { const ps = k.split('.'); let a = o; ps.slice(0, -1).forEach(p => { a = a[p]; }); a[ps[ps.length - 1]] = v; }
+function merge(base, over) {
+  if (Array.isArray(base)) return Array.isArray(over) ? over : base;
+  if (base && typeof base === 'object') {
+    const out = { ...base };
+    if (over && typeof over === 'object' && !Array.isArray(over)) Object.keys(over).forEach(k => { out[k] = k in base ? merge(base[k], over[k]) : over[k]; });
+    return out;
+  }
+  return over === undefined || over === null ? base : over;
+}
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+
+let S = clone(DEFAULT);
+let EDIT = false;
+let FEED = [];            // latest videos from the channel
+let CHANNEL_ABOUT = '';   // the channel's own description, read live from YouTube
+let showAllBuilt = false;
+
+/* Text field. In view mode *word* becomes the serif accent; in edit mode the raw text is shown. */
+function T(tag, k, cls = '', ph = '') {
+  const v = getK(S, k) ?? '';
+  const inner = EDIT ? esc(v) : emph(v);
+  if (!EDIT && !String(v).trim()) return '';
+  return `<${tag}${cls ? ` class="${cls}"` : ''} data-k="${k}"${EDIT ? ` contenteditable="plaintext-only" data-ph="${esc(ph || 'Type here')}"` : ''}>${inner}</${tag}>`;
+}
+function F(k, label, ph = '') { return `<label>${esc(label)}<input data-k="${k}" value="${esc(getK(S, k) ?? '')}" placeholder="${esc(ph)}"/></label>`; }
+function tools(list, i, extra = '') {
+  return `<div class="tools edit-only">
+    <button type="button" onclick="move('${list}',${i},-1)">↑ Up</button>
+    <button type="button" onclick="move('${list}',${i},1)">↓ Down</button>${extra}
+    <button type="button" class="del" onclick="removeItem('${list}',${i})">Remove</button></div>`;
+}
+const ICON = {
+  gh: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>',
+  li: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>',
+  yt: '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>'
+};
+
+/* ---------- YouTube ---------- */
+function ytId(url) {
+  const m = String(url || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(String(url || '').trim()) ? String(url).trim() : '');
+}
+/* Videos for a project: a pasted link first, then any channel upload whose title or
+   description contains the project's tag (for example #cyclistic), newest first. */
+function videosFor(p) {
+  const out = [];
+  const manual = ytId(p.video);
+  if (manual) out.push({ id: manual, title: p.title });
+  const tag = String(p.ytTag || '').trim().toLowerCase();
+  if (tag.length > 2) FEED.forEach(v => {
+    if (v.id !== manual && ((v.title || '').toLowerCase().includes(tag) || (v.description || '').toLowerCase().includes(tag))) out.push(v);
+  });
+  return out;
+}
+function mediaHTML(vids, label) {
+  if (!vids.length) return '';
+  const v = vids[0];
+  return `<div class="media" role="button" tabindex="0" onclick='openVideos(${esc(JSON.stringify(vids.map(x => ({ id: x.id, title: x.title || label }))))})' onkeydown="if(event.key==='Enter')this.click()">
+    <img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="Video: ${esc(v.title || label)}"/>
+    <div class="play"><span>${ICON.play}</span></div>
+    ${vids.length > 1 ? `<div class="vbadge">${vids.length} build videos</div>` : `<div class="vbadge">Build video</div>`}
+  </div>`;
+}
+function openVideos(list) {
+  const m = $('#vmodal');
+  const show = i => {
+    $('#vtitle').textContent = list[i].title || 'Video';
+    $('#vframe').src = `https://www.youtube-nocookie.com/embed/${list[i].id}?autoplay=1&rel=0`;
+    $('#vothers').innerHTML = list.length > 1 ? list.map((v, j) => `<button type="button" data-i="${j}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt=""/>${esc(v.title || '')}</button>`).join('') : '';
+    $$('#vothers button').forEach(b => b.onclick = () => show(+b.dataset.i));
+  };
+  show(0); m.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeVideos() { $('#vmodal').classList.remove('open'); $('#vframe').src = ''; document.body.style.overflow = ''; }
+
+async function loadFeed() {
+  const tries = ['/.netlify/functions/youtube'];
+  const cid = String(S.settings.youtubeChannelId || '').trim();
+  if (/^UC[\w-]{22}$/.test(cid)) tries.push('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=' + cid));
+  for (const url of tries) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(url, { signal: ctl.signal }); clearTimeout(tm);
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (typeof j.about === 'string' && j.about.trim()) { CHANNEL_ABOUT = j.about.trim().slice(0, 1200); renderLabs(); }
+      let vids = [];
+      if (Array.isArray(j.videos)) vids = j.videos;
+      else if (Array.isArray(j.items)) vids = j.items.map(it => ({ id: ytId(it.link) || String(it.guid || '').replace('yt:video:', ''), title: it.title, published: it.pubDate, description: it.description || '' }));
+      vids = vids.filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.id));
+      if (vids.length) { FEED = vids; renderWork(); renderLabs(); return; }
+    } catch (e) { /* try the next source */ }
+  }
+}
+
+/* ---------- render ---------- */
+function render() {
+  document.documentElement.style.setProperty('--accent', S.settings.accent || '#1f5c46');
+  renderHero(); renderAbout(); renderWork(); renderLabs(); renderSkills(); renderCerts(); renderCV(); renderContact();
+  $('#footName').textContent = (S.footer.name || '') + ' · © ' + new Date().getFullYear();
+  observe();
+}
+
+function renderHero() {
+  const h = S.hero, L = S.links;
+  const soc = [[L.github, 'GitHub', ICON.gh], [L.linkedin, 'LinkedIn', ICON.li], [L.youtube, 'YouTube', ICON.yt]].filter(x => safeUrl(x[0]))
+    .map(([u, n, i]) => `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${i}</a>`).join('');
+  $('#hero').innerHTML = `
+  <div>
+    <div class="rv">${EDIT ? `<span class="eyebrow"><i></i>${T('span', 'hero.eyebrow')}</span>` : (h.eyebrow ? `<span class="eyebrow"><i></i><span>${esc(h.eyebrow)}</span></span>` : '')}</div>
+    ${T('h1', 'hero.name', 'rv', 'Your name. Put *stars* round a word for the italic')}
+    <div class="rule rv"></div>
+    ${T('p', 'hero.headline', 'tagline rv', 'One line on what you do. Put *stars* round words for the italic accent')}
+    ${T('p', 'hero.intro', 'intro rv', 'Two or three sentences about you')}
+    <div class="actions rv">
+      <a class="btn btn-ink" href="#work">See my work ${ICON.arrow}</a>
+      <a class="btn btn-line" href="#contact">Get in touch</a>
+      <div class="socials">${soc}</div>
+    </div>
+    <div class="ed-panel edit-only">
+      ${F('links.github', 'GitHub link')}${F('links.linkedin', 'LinkedIn link')}${F('links.youtube', 'YouTube channel link')}
+      ${F('links.email', 'Email address', 'you@example.com')}${F('links.cv', 'CV link (PDF)', 'https://…/cv.pdf')}
+    </div>
+  </div>
+  <div class="portrait rv">
+    <div class="back"></div>
+    <div class="frame"><i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i>
+      <div class="core"${EDIT ? ' onclick="pickPhoto()" title="Click to change photo" style="cursor:pointer"' : ''}>
+        ${h.photo ? `<img src="${esc(h.photo)}" alt="Portrait of ${esc(String(h.name || '').replace(/\*/g, ''))}"/>` : `<span class="mono-mark">${esc(h.monogram || '')}</span>`}
+      </div></div>
+    ${safeUrl(L.youtube) ? `<a class="badge" href="${esc(safeUrl(L.youtube))}" target="_blank" rel="noopener"><span class="ic">${ICON.play || '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span><span><b>Obi’s Labs</b><small>on YouTube</small></span></a>` : ''}
+    <div class="cap">${T('span', 'hero.caption', 'mono', 'Caption, optional')}<span class="mono edit-only">Click the photo to change it</span>
+      ${EDIT && h.photo ? `<button type="button" class="mono edit-only" onclick="S.hero.photo='';collect();render()">Remove photo</button>` : ''}</div>
+  </div>`;
+  $('#facts').style.setProperty('--n', Math.max(1, Math.min(S.facts.length, 4))); $('#facts').dataset.n = S.facts.length;
+  $('#facts').innerHTML = `<div class="core">${S.facts.map((f, i) => `<div class="fact">${T('div', `facts.${i}.value`, 'v', '00')}${T('div', `facts.${i}.label`, 'l', 'What the number means')}${tools('facts', i)}</div>`).join('')}</div>
+    <div class="edit-only" style="padding:0 6px 6px"><button type="button" class="add" onclick="addItem('facts')">+ Add a figure</button></div>`;
+}
+
+function renderAbout() {
+  const a = S.about;
+  $('#about').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">01</span> About</div>${T('h2', 'about.title', 'rv')}</div></div>
+    <div class="about-grid">
+      ${T('p', 'about.body', 'about-body rv', 'About you')}
+      <div class="focus">${a.focus.map((f, i) => `<div class="bz rv"><div class="core"><h3><span class="mono">0${i + 1}</span>${T('span', `about.focus.${i}.title`)}</h3>${T('p', `about.focus.${i}.body`)}${tools('about.focus', i)}</div></div>`).join('')}
+        <div class="edit-only"><button type="button" class="add" onclick="addItem('about.focus')">+ Add a focus area</button></div></div>
+    </div>`;
+}
+
+function projectFields(list, i) {
+  return `<div class="ed-panel edit-only">
+    ${F(`${list}.${i}.tags`, 'Tags (comma separated)')}
+    ${F(`${list}.${i}.repo`, 'GitHub / code link', 'https://github.com/…')}
+    ${F(`${list}.${i}.demo`, 'Live demo or write-up link', 'https://…')}
+    ${F(`${list}.${i}.ytTag`, 'YouTube tag: put this in a video title or description to attach it', '#projectname')}
+    ${F(`${list}.${i}.video`, 'Or paste one YouTube link', 'https://youtu.be/…')}
+  </div>`;
+}
+function linkRow(p) {
+  const a = [];
+  if (safeUrl(p.repo)) a.push(`<a href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener">Code ${ICON.arrow}</a>`);
+  if (safeUrl(p.demo)) a.push(`<a href="${esc(safeUrl(p.demo))}" target="_blank" rel="noopener">View ${ICON.arrow}</a>`);
+  return a.length ? `<div class="links">${a.join('')}</div>` : '';
+}
+const tagHTML = s => { const t = String(s || '').split(',').map(x => x.trim()).filter(Boolean); return t.length ? `<div class="tags view-only">${t.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''; };
+
+function renderWork() {
+  const limit = Math.max(1, +S.settings.builtVisible || 3);
+  const builtCards = S.built.map((p, i) => {
+    const hidden = !EDIT && !showAllBuilt && i >= limit;
+    return `<div class="bz lift card rv${hidden ? ' hide' : ''}"><div class="core">
+      ${EDIT ? '' : mediaHTML(videosFor(p), p.title)}
+      <div class="body">${T('div', `built.${i}.category`, 'cat', 'Category')}${T('h4', `built.${i}.title`, '', 'Project name')}${T('p', `built.${i}.summary`, '', 'What it is, what you did, the result')}
+        ${tagHTML(p.tags)}${EDIT ? '' : linkRow(p)}${projectFields('built', i)}
+        ${tools('built', i, `<button type="button" onclick="shift('built',${i})">→ Building</button>`)}</div></div></div>`;
+  }).join('');
+  const more = !EDIT && S.built.length > limit
+    ? `<div class="more-row"><button type="button" class="btn btn-line" onclick="showAllBuilt=!showAllBuilt;renderWork()">${showAllBuilt ? 'Show fewer' : `Show all ${S.built.length} projects`}</button></div>` : '';
+  const rows = S.building.map((p, i) => {
+    const vids = EDIT ? [] : videosFor(p);
+    return `<div class="brow"><span class="status"><i></i>In progress</span>
+      <div>${T('div', `building.${i}.category`, 'cat', 'Category')}${T('h4', `building.${i}.title`, '', 'Project name')}${T('p', `building.${i}.summary`, '', 'What you are building')}
+        ${(p.next || EDIT) ? `<div class="next"><b>Next:</b>${T('span', `building.${i}.next`, '', 'Your next step')}</div>` : ''}
+        ${tagHTML(p.tags)}${EDIT ? '' : linkRow(p)}${projectFields('building', i)}
+        ${tools('building', i, `<button type="button" onclick="shift('building',${i})">✓ Mark as built</button>`)}</div>
+      ${vids.length ? `<div class="thumb">${mediaHTML(vids, p.title)}</div>` : '<div></div>'}</div>`;
+  }).join('');
+  $('#work').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">02</span> Work</div>${T('h2', 'work.title', 'rv')}</div>${T('p', 'work.intro', 'rv')}</div>
+    <div class="subhead rv"><h3>Built <span class="count">${S.built.length}</span></h3>
+      <span class="edit-only mono">Show ${`<select data-k="settings.builtVisible">${[2, 3, 4, 6, 9].map(n => `<option${+S.settings.builtVisible === n ? ' selected' : ''}>${n}</option>`).join('')}</select>`} before "Show all"</span></div>
+    <div class="grid3">${builtCards}</div>${more}
+    <div class="edit-only"><button type="button" class="add" onclick="addItem('built')">+ Add a built project</button></div>
+    <div id="building" class="subhead rv" style="margin-top:56px"><h3>Currently building <span class="count">${S.building.length}</span></h3></div>
+    <div class="bz building rv"><div class="core">${rows || '<div class="brow"><p>Nothing on the bench right now.</p></div>'}</div></div>
+    <div class="edit-only"><button type="button" class="add" onclick="addItem('building')">+ Add something you’re building</button></div>`;
+  observe();
+}
+
+function renderLabs() {
+  const l = S.labs;
+  const yt = safeUrl(S.links.youtube);
+  const latest = FEED.slice(0, 3);
+  const about = (l.useChannelAbout !== false && CHANNEL_ABOUT && !EDIT)
+    ? `<p class="lead labs-about">${esc(CHANNEL_ABOUT).replace(/\n+/g, '<br>')}</p>` : T('p', 'labs.body', 'lead');
+  const grid = latest.length
+    ? `<div class="vgrid">${latest.map(v => `<div class="vcard">${mediaHTML([v], v.title).replace(/<div class="vbadge">.*?<\/div>/, '')}<div class="t">${esc(v.title)}</div><div class="d">${v.published ? esc(new Date(v.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</div></div>`).join('')}</div>`
+    : `${l.series.length ? `<div class="series">` : `<div class="series edit-only">`}${l.series.map((s, i) => `<div>${T('h4', `labs.series.${i}.title`)}${T('p', `labs.series.${i}.body`)}${tools('labs.series', i)}</div>`).join('')}</div>
+       <div class="edit-only"><button type="button" class="add" onclick="addItem('labs.series')">+ Add a series</button></div>`;
+  $('#labs').innerHTML = `
+    <div class="labs-head"><div><div class="label"><span class="n">03</span> YouTube</div>${T('h2', 'labs.title')}${about}</div>
+      ${yt ? `<a class="btn btn-yt" href="${esc(yt)}" target="_blank" rel="noopener">${ICON.yt} Watch on YouTube</a>` : ''}</div>
+    ${grid}
+    <div class="ed-panel edit-only">
+      ${F('settings.youtubeHandle', 'Channel handle (without @)', 'obislab')}
+      ${F('settings.youtubeChannelId', 'Channel ID, optional (starts with UC)', 'UC…')}
+      <label class="chk"><input type="checkbox" data-k="labs.useChannelAbout"${l.useChannelAbout !== false ? ' checked' : ''}/> Show my channel’s own description from YouTube (the text above is used if YouTube can’t be reached)</label>
+      <span class="mono" style="color:#a49c8e">Your latest uploads show here automatically once the site is live.</span>
+    </div>`;
+  observe();
+}
+
+function renderSkills() {
+  $('#skills').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">04</span> Skills</div><h2 class="rv">Tools I <em>use</em></h2></div></div>
+    <div class="bz skills rv"><div class="core">${S.skills.map((s, i) => `<div class="srow">${T('div', `skills.${i}.group`, 'g', 'Group')}
+      <div>${EDIT ? T('div', `skills.${i}.items`, '', 'Comma separated') : `<div class="items">${String(s.items || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`}${tools('skills', i)}</div></div>`).join('')}</div></div>
+    <div class="edit-only"><button type="button" class="add" onclick="addItem('skills')">+ Add a skill group</button></div>`;
+}
+
+function renderCerts() {
+  $('#certifications').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">05</span> Certifications</div><h2 class="rv">Verified <em>learning</em></h2></div></div>
+    <div class="grid2">${S.certs.map((c, i) => `<div class="bz lift cert rv"><div class="core">
+      <div class="logo" onclick="pickLogo(${i})"${EDIT ? ' title="Click to upload a logo"' : ''}>${c.logo ? `<img src="${esc(c.logo)}" alt=""/>` : esc(c.mark || '')}</div>
+      <div style="flex:1;min-width:0">${T('h4', `certs.${i}.name`, '', 'Certificate name')}${T('div', `certs.${i}.issuer`, 'iss', 'Issuer')}
+        <div class="meta mono">${EDIT ? `${T('span', `certs.${i}.date`, '', 'Month YYYY')} · ID ${T('span', `certs.${i}.credId`, '', 'Credential ID')}` : esc([c.date ? 'Issued ' + c.date : '', c.credId ? 'ID ' + c.credId : ''].filter(Boolean).join(' · '))}</div>
+        ${!EDIT && safeUrl(c.url) ? `<div class="links"><a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">Show credential ${ICON.arrow}</a></div>` : ''}
+        <div class="ed-panel edit-only">${F(`certs.${i}.url`, 'Credential link', 'https://www.coursera.org/account/accomplishments/…')}${F(`certs.${i}.mark`, 'Letters shown when there is no logo')}</div>
+        ${tools('certs', i, c.logo ? `<button type="button" onclick="collect();S.certs[${i}].logo='';render()">Remove logo</button>` : '')}</div></div></div>`).join('')}</div>
+    <div class="edit-only"><button type="button" class="add" onclick="addItem('certs')">+ Add a certification</button></div>`;
+}
+
+function renderCV() {
+  const col = (list, head) => `<div class="bz cv-col rv"><div class="core"><h3>${head}</h3>${S[list].map((e, i) => `<div class="tl">${T('h4', `${list}.${i}.title`, '', 'Title')}${T('div', `${list}.${i}.place`, 'at', 'Where')}${T('div', `${list}.${i}.when`, 'when mono', 'When')}${T('p', `${list}.${i}.body`, '', 'What you did')}${tools(list, i)}</div>`).join('')}
+    <div class="edit-only"><button type="button" class="add" onclick="addItem('${list}')">+ Add</button></div></div></div>`;
+  const cv = safeUrl(S.links.cv);
+  $('#cv').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">06</span> CV</div><h2 class="rv">Education &amp; <em>experience</em></h2></div>
+      ${cv ? `<a class="btn btn-ink rv" href="${esc(cv)}" target="_blank" rel="noopener">Download CV ${ICON.arrow}</a>` : ''}</div>
+    <div class="cv-grid">${col('education', 'Education')}${col('experience', 'Experience')}</div>`;
+}
+
+function renderContact() {
+  const L = S.links;
+  const rows = [];
+  if (L.email) rows.push(`<a href="mailto:${esc(L.email)}"><span>Email</span><span>${esc(L.email)}</span></a>`);
+  [[L.linkedin, 'LinkedIn'], [L.github, 'GitHub'], [L.youtube, 'YouTube']].forEach(([u, n]) => { if (safeUrl(u)) rows.push(`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener"><span>${n}</span><span>${esc(u.replace(/^https?:\/\/(www\.)?/, ''))}</span></a>`); });
+  if (S.contact.location || EDIT) rows.push(`<div><span>Based in</span>${T('span', 'contact.location', '', 'City, country')}</div>`);
+  $('#contact').innerHTML = `
+    <div class="bz contact rv"><div class="core">
+      <div class="left"><div class="label"><span class="n">07</span> Contact</div><div style="height:14px"></div>${T('h2', 'contact.title')}${T('p', 'contact.body')}<div class="clist">${rows.join('')}</div></div>
+      <form onsubmit="sendMessage(event)" novalidate>
+        <input class="field" id="cName" placeholder="Your name" autocomplete="name"/>
+        <input class="field" id="cEmail" type="email" placeholder="Your email" autocomplete="email"/>
+        <input class="field" id="cSubject" placeholder="Subject"/>
+        <textarea class="field" id="cMessage" placeholder="Your message"></textarea>
+        <button class="btn btn-ink" type="submit" style="justify-content:center">Send message ${ICON.arrow}</button>
+      </form>
+    </div></div>`;
+}
+
+/* ---------- reveal + nav ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 }) : null;
+function observe() { $$('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  $('#progress').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = '';
+  $$('[data-nav]').forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+  $$('.nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+/* ---------- contact form (Web3Forms) ---------- */
+async function sendMessage(e) {
+  e.preventDefault();
+  const f = ['cName', 'cEmail', 'cSubject', 'cMessage'].map(id => $('#' + id));
+  let ok = true;
+  f.forEach(i => { const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('bad', bad); if (bad) ok = false; });
+  if (!ok) { toast('Please fill in every field'); return; }
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: '316c19f0-29d8-4ab5-aa7b-bde643d3c972', name: f[0].value, email: f[1].value, subject: f[2].value, message: f[3].value }) });
+    const j = await r.json();
+    if (j.success) { toast('Message sent. Thank you!'); f.forEach(i => i.value = ''); } else toast('Something went wrong. Please try again.');
+  } catch { toast('Network error. Please try again.'); }
+  btn.disabled = false; btn.firstChild.textContent = 'Send message ';
+}
+
+/* ---------- edit mode ---------- */
+const BLANK = {
+  facts: { value: '', label: '' }, 'about.focus': { title: '', body: '' },
+  built: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', next: '' },
+  building: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', next: '' },
+  'labs.series': { title: '', body: '' }, skills: { group: '', items: '' },
+  certs: { name: '', issuer: '', date: '', credId: '', url: '', mark: '', logo: '' },
+  education: { title: '', place: '', when: '', body: '' }, experience: { title: '', place: '', when: '', body: '' }
+};
+const history = [];
+function snapshot() { history.push(JSON.stringify(S)); if (history.length > 30) history.shift(); }
+function collect() {
+  $$('[data-k]').forEach(el => {
+    const k = el.dataset.k;
+    let v = (el.type === 'checkbox') ? el.checked : (el.tagName === 'INPUT' || el.tagName === 'SELECT') ? el.value : (el.innerText ?? el.textContent).replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (k === 'settings.builtVisible') v = +v;
+    try { setK(S, k, v); } catch (e) { /* item was removed */ }
+  });
+}
+function addItem(list) { collect(); snapshot(); getK(S, list).push(clone(BLANK[list])); render(); }
+function removeItem(list, i) { collect(); snapshot(); getK(S, list).splice(i, 1); render(); toast('Removed. Undo brings it back.'); }
+function move(list, i, d) { collect(); const a = getK(S, list), j = i + d; if (j < 0 || j >= a.length) return; snapshot(); [a[i], a[j]] = [a[j], a[i]]; render(); }
+function shift(from, i) { collect(); snapshot(); const to = from === 'built' ? 'building' : 'built'; const [p] = S[from].splice(i, 1); if (to === 'built') S.built.unshift(p); else S.building.push(p); render(); toast(to === 'built' ? 'Moved to Built' : 'Moved to Currently building'); }
+function undo() { if (!history.length) { toast('Nothing to undo'); return; } S = JSON.parse(history.pop()); render(); toast('Undone'); }
+function setAccent(c) { collect(); S.settings.accent = c; render(); }
+
+function shrinkImage(file, max, cb) {
+  const fr = new FileReader();
+  fr.onload = () => { const img = new Image(); img.onload = () => {
+    const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', .86)); }; img.src = fr.result; };
+  fr.readAsDataURL(file);
+}
+function pickFile(cb) { const i = $('#filePick'); i.value = ''; i.onchange = () => i.files[0] && cb(i.files[0]); i.click(); }
+function pickPhoto() { if (!EDIT) return; pickFile(f => shrinkImage(f, 900, d => { collect(); snapshot(); S.hero.photo = d; render(); toast('Photo updated'); })); }
+function pickLogo(i) { if (!EDIT) return; pickFile(f => shrinkImage(f, 160, d => { collect(); snapshot(); S.certs[i].logo = d; render(); })); }
+
+function enterEdit() { EDIT = true; document.body.classList.add('editing'); render(); toast('Edit mode on. Click any text to change it.'); }
+async function saveAndExit() { collect(); const ok = await saveToCloud(); if (ok) { EDIT = false; document.body.classList.remove('editing'); history.length = 0; render(); } }
+async function saveOnly() { collect(); await saveToCloud(); }
+function discard() { if (!confirmDiscard()) return; location.reload(); }
+function confirmDiscard() { return window.confirm ? window.confirm('Discard unsaved changes?') : true; }
+function downloadBackup() {
+  collect(); const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+  a.download = 'portfolio-backup.json'; a.click(); toast('Backup downloaded');
+}
+
+/* keyboard */
+(function () {
+  let buf = '', timer;
+  document.addEventListener('keydown', e => {
+    const tg = e.target; if ((tg && tg.closest && tg.closest('input,textarea,[contenteditable]')) || e.ctrlKey || e.metaKey || e.altKey) return;
+    buf = (buf + e.key.toUpperCase()).slice(-4); clearTimeout(timer); timer = setTimeout(() => { buf = ''; }, 3000);
+    if (buf === String.fromCharCode(79, 66, 73, 88) && !EDIT) { buf = ''; openLogin(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeVideos(); closeLogin(); }
+    if (EDIT && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveOnly(); }
+  });
+  document.addEventListener('paste', e => {
+    const el = e.target.closest && e.target.closest('[contenteditable]'); if (!el) return;
+    e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t);
+  });
+})();
+
+/* ---------- Firebase (REST) ---------- */
+const firebaseConfig = {
+  apiKey: 'AIzaSyBpL0PJRvl5N28NAcYLTrcGAS9MQbLBL24',
+  databaseURL: 'https://obixlabs2026-default-rtdb.europe-west1.firebasedatabase.app'
+};
+const FB_EMAIL = 'dcobi.codes@outlook.com';
+const DB_URL = firebaseConfig.databaseURL + '/portfolio/content.json';
+const AUTH_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + firebaseConfig.apiKey;
+let fbToken = null, afterLogin = null, LEGACY = null;
+
+function openLogin(then) { afterLogin = then || null; $('#login').classList.add('open'); $('#pwErr').style.display = 'none'; setTimeout(() => $('#pw').focus(), 40); }
+function closeLogin() { $('#login').classList.remove('open'); $('#pw').value = ''; }
+async function tryLogin() {
+  const pw = $('#pw').value; if (!pw) return;
+  $('#pwBtn').disabled = true;
+  try {
+    const r = await fetch(AUTH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: FB_EMAIL, password: pw, returnSecureToken: true }) });
+    const j = await r.json();
+    if (j.idToken) { fbToken = j.idToken; closeLogin(); if (afterLogin) { const f = afterLogin; afterLogin = null; f(); } else enterEdit(); }
+    else { $('#pwErr').style.display = 'block'; $('#pw').value = ''; }
+  } catch { $('#pwErr').textContent = 'Could not reach the sign-in service. Check your connection.'; $('#pwErr').style.display = 'block'; }
+  $('#pwBtn').disabled = false;
+}
+async function saveToCloud() {
+  if (!fbToken) { openLogin(() => saveAndExit()); return false; }
+  toast('Saving…');
+  const body = clone(S); body._v = 2; body._rev = 4; body._savedAt = new Date().toISOString();
+  if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
+  try {
+    const r = await fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 401) { fbToken = null; toast('Your session ran out. Sign in again to save.'); openLogin(() => saveAndExit()); return false; }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); toast('Save failed: ' + (j.error || r.status)); return false; }
+    toast('✓ Saved'); return true;
+  } catch { toast('Save failed. Check your connection.'); return false; }
+}
+/* One-time tidy for content saved before Dec 13: drops the items you asked to remove. */
+function tidyV3() {
+  const gone = t => /cyclistic|nfl draft|eee concept shorts|python foundations/i.test(String(t || ''));
+  S.built = (S.built || []).filter(p => !gone(p.title) && !/#(cyclistic|nfldraft)\b/i.test(p.ytTag || ''));
+  S.building = (S.building || []).filter(p => !gone(p.title) && !/#eeeshorts\b/i.test(p.ytTag || ''));
+  S.labs.series = (S.labs.series || []).filter(x => !gone(x.title));
+  S.facts = (S.facts || []).filter(f => !/cyclistic|nfl/i.test(f.label || ''));
+  if (!S.facts.some(f => /class standing/i.test(f.label || ''))) S.facts.unshift(clone(DEFAULT.facts[0]));
+  if (/KNUST, Ghana/.test(S.hero.eyebrow || '')) S.hero.eyebrow = '';
+  if (S.hero.name === 'David Obi') S.hero.name = DEFAULT.hero.name;
+  if (S.hero.caption === 'Ghana') S.hero.caption = '';
+  S.skills.forEach(g => { if (/LightGBM|XGBoost/.test(g.items || '')) g.items = g.items.replace(/,?\s*(LightGBM|XGBoost)/g, '').replace(/^,\s*/, ''); });
+  if (S.labs.useChannelAbout === undefined) S.labs.useChannelAbout = true;
+}
+/* One-time refresh (Dec 13): swaps the old data-first wording for the energy-first wording,
+   but only where your saved text is still the old default, so your own edits are kept. */
+function tidyV4() {
+  const H = S.hero, A = S.about;
+  if (H.headline === 'I build with *data and machine learning*, and bring them into electrical engineering.') H.headline = DEFAULT.hero.headline;
+  if (H.intro === 'Third-year EEE student at KNUST with first-class standing. I analyse real datasets, train machine-learning models, and explain engineering on my YouTube channel, Obi’s Labs.') H.intro = DEFAULT.hero.intro;
+  if (A.title === 'Where electrical engineering meets *data*') A.title = DEFAULT.about.title;
+  if (A.body === 'I’m a third-year Electrical and Electronic Engineering student at KNUST in Ghana. Alongside my degree I’ve been teaching myself data analysis and machine learning, and I’m most interested in where the two meet: smarter metering, load forecasting, and TinyML on small, affordable hardware for African markets.') A.body = DEFAULT.about.body;
+  if (Array.isArray(A.focus) && A.focus.length === 3 && A.focus.map(f => f.title).join('|') === 'Data analysis|Machine learning|Electrical engineering') A.focus = clone(DEFAULT.about.focus);
+}
+async function loadFromCloud() {
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); delete S._rev; }
+      else if (d && typeof d === 'object') {
+        /* Content saved by the old version of the site. Its layout no longer exists, so the new
+           defaults are shown, your old photo is reused, and the old data is kept as a backup. */
+        LEGACY = d;
+        if (d._profilePhoto) S.hero.photo = d._profilePhoto;
+      }
+    }
+  } catch (e) { /* offline or blocked: show the built-in content */ }
+  render();
+  document.body.classList.remove('loading');
+  loadFeed();
+}
+
+render();
+loadFromCloud();
+
+</script>
+</body>
+</html>
