@@ -425,6 +425,15 @@ p.why-body{white-space:pre-line}
 .why-p .why-body{padding:0 58px 30px 40px;max-width:76ch}
 @media(max-width:640px){.why-btn{gap:12px;padding:22px 0}.why-btn .mono{width:18px}.why-t{font-size:22px}.chev{width:34px;height:34px}.why-p .why-body{padding:0 0 24px 30px}}
 
+/* Obi's Labs: one sliding row of small videos */
+.vgrid{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-top:36px;padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.vgrid::-webkit-scrollbar{height:6px}.vgrid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:6px}
+.vgrid:focus-visible{outline:2px solid #9fd6bd;outline-offset:4px;border-radius:14px}
+.vgrid .vcard{flex:0 0 clamp(220px,calc((100% - 32px)/3),320px);scroll-snap-align:start;min-width:0}
+.vgrid .vcard .t{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:900px){.vgrid .vcard{flex-basis:44%}}
+@media (max-width:640px){.vgrid{margin-top:28px;gap:12px}.vgrid .vcard{flex-basis:72%}}
+
 </style>
 </head>
 <body>
@@ -535,8 +544,8 @@ const DEFAULT = {
   building: [],
   labs: {
     title: 'Obi’s *Labs*',
-    body: 'My YouTube channel on programming, AI and electrical engineering: understanding how things work, building useful projects, and applying technology to real problems.',
-    useChannelAbout: true,
+    body: "Obi's Labs is where I learn in public. I break down the electrical engineering concepts I'm studying, document the projects I'm building, and share what I get wrong along the way.",
+    useChannelAbout: false,
     series: []
   },
   skills: [
@@ -839,7 +848,7 @@ function renderLabs() {
   const about = (l.useChannelAbout !== false && CHANNEL_ABOUT && !EDIT)
     ? `<p class="lead labs-about">${esc(CHANNEL_ABOUT).replace(/\n+/g, '<br>')}</p>` : T('p', 'labs.body', 'lead');
   const grid = latest.length
-    ? `<div class="vgrid">${latest.map(v => `<div class="vcard">${mediaHTML([v], v.title).replace(/<div class="vbadge">.*?<\/div>/, '')}<div class="t">${esc(v.title)}</div><div class="d">${v.published ? esc(new Date(v.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</div></div>`).join('')}</div>`
+    ? `<div class="vgrid" role="region" aria-label="Latest videos, scroll sideways for more" tabindex="0">${latest.map(v => `<div class="vcard">${mediaHTML([v], v.title).replace(/<div class="vbadge">.*?<\/div>/, '')}<div class="t">${esc(v.title)}</div><div class="d">${v.published ? esc(new Date(v.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</div></div>`).join('')}</div>`
     : `${l.series.length ? `<div class="series">` : `<div class="series edit-only">`}${l.series.map((s, i) => `<div>${T('h4', `labs.series.${i}.title`)}${T('p', `labs.series.${i}.body`)}${tools('labs.series', i)}</div>`).join('')}</div>
        <div class="edit-only"><button type="button" class="add" onclick="addItem('labs.series')">+ Add a series</button></div>`;
   $('#labs').innerHTML = `
@@ -1145,7 +1154,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 12; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 13; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1218,6 +1227,7 @@ function tidyV10() {
   (S.education || []).forEach(e => { if (typeof e.body === 'string') e.body = e.body.replace(/^\s*first[- ]class standing\.?\s*/i, '').replace(/\s*first[- ]class standing\.?/ig, ''); });
 }
 /* One-time fix (Dec 16): the Python for Everybody credential ID ends in 5, not S. */
+function tidyV13() { S.labs.body = DEFAULT.labs.body; S.labs.useChannelAbout = false; }
 function tidyV12() { S.about.title = DEFAULT.about.title; S.about.body = DEFAULT.about.body; }
 function tidyV11() { (S.certs || []).forEach(c => { if (String(c.credId || '').trim() === 'XCU9QALIKSHL') c.credId = 'XCU9QALIK5HL'; }); }
 function tidyV9() {
@@ -1233,7 +1243,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
