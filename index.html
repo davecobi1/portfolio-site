@@ -488,10 +488,10 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
 @media(max-width:640px){.contact .cf-wrap{padding:28px}.cf-row{grid-template-columns:1fr}.cf-meta{flex-direction:column;gap:4px}.cf-meta .cf-count{align-self:flex-end;margin-top:-20px}.cf-in{font-size:16px}}
 
 /* about read more */
-.rm{position:relative;font-size:19px;line-height:1.6;max-height:7.2em;overflow:hidden;max-width:68ch;transition:max-height .6s cubic-bezier(.2,.7,.2,1)}
+.rm{position:relative;font-size:19px;line-height:1.6;max-height:7.2em;overflow:hidden;max-width:68ch;transition:max-height .6s cubic-bezier(.2,.7,.2,1);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
 .rm .about-body{max-width:none}
-.rm-fade{position:absolute;left:0;right:0;bottom:0;height:4.5em;background:linear-gradient(rgba(244,239,230,0),var(--bg));transition:opacity .3s;pointer-events:none}
-.rm.open{max-height:300em}.rm.open .rm-fade{opacity:0}
+.rm-fade{display:none}
+.rm.open{max-height:300em;-webkit-mask-image:none;mask-image:none}.rm.open .rm-fade{opacity:0}
 .rm-btn{margin-top:20px;display:inline-flex;align-items:center;gap:8px}
 .rm-btn svg{width:16px;height:16px;transition:transform .3s}
 .rm-btn[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -612,10 +612,9 @@ const DEFAULT = {
     series: []
   },
   skills: [
-    { group: 'Languages & data', items: 'Python, SQL, pandas, Matplotlib, seaborn, Tableau Public' },
-    { group: 'Machine learning', items: 'scikit-learn, Google Colab' },
-    { group: 'Engineering', items: 'Digital logic design, Power electronics, Electrical machines, Electromagnetic fields' },
-    { group: 'Tools', items: 'Git & GitHub, VS Code, OBS, DaVinci Resolve, Canva' }
+    { group: 'Programming languages', items: 'Python, SQL' },
+    { group: 'Machine learning', items: 'scikit-learn' },
+    { group: 'Tools', items: 'Google Colab' }
   ],
   certs: [
     { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '', domain: 'deeplearning.ai' },
@@ -937,7 +936,7 @@ function renderLabs() {
 
 function renderSkills() {
   $('#skills').innerHTML = `
-    <div class="sec-head"><div><div class="label rv"><span class="n">05</span> Skills</div><h2 class="rv">Tools I <em>use</em></h2></div></div>
+    <div class="sec-head"><div><div class="label rv"><span class="n">05</span> Skills</div><h2 class="rv">What I work <em>with</em></h2></div></div>
     <div class="bz skills rv"><div class="core">${S.skills.map((s, i) => `<div class="srow">${T('div', `skills.${i}.group`, 'g', 'Group')}
       <div>${EDIT ? T('div', `skills.${i}.items`, '', 'Comma separated') : `<div class="items">${String(s.items || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`}${tools('skills', i)}</div></div>`).join('')}</div></div>
     <div class="edit-only"><button type="button" class="add" onclick="addItem('skills')">+ Add a skill group</button></div>`;
@@ -1263,7 +1262,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 17; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 18; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1366,6 +1365,7 @@ function certLogo(c) {
 }
 function logoOk(img) { if ((img.naturalWidth || 0) < 24) return logoBad(img); img.parentNode && img.parentNode.classList.add('has-img'); }
 function logoBad(img) { const p = img.parentNode; img.remove(); p && p.classList.remove('has-img'); }
+function tidyV18() { S.skills = clone(DEFAULT.skills); }
 function tidyV17() { const o = 'For the second version I got more careful. I measured the diameter of the batteries and used it to work out the length and width of a cuboid box, which I cut from an empty candle box.'; if (typeof S.about.body === 'string' && S.about.body.includes(o)) S.about.body = S.about.body.replace(o, 'Within a few months, I had improved the design. I started taking measurements, using the diameter of the batteries to work out the length and width of a neat cuboid casing, which I cut from an empty candle box. For the first time, my torchlights had regular shapes.'); }
 function tidyV16() { S.links.email = ''; S.links.formKey = DEFAULT.links.formKey; }
 function tidyV15() { S.links.email = DEFAULT.links.email; if (!(S.links.formKey || '').trim()) S.links.formKey = DEFAULT.links.formKey; }
@@ -1386,7 +1386,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); if (!(d._rev >= 14)) tidyV14(); if (!(d._rev >= 15)) tidyV15(); if (!(d._rev >= 16)) tidyV16(); if (!(d._rev >= 17)) tidyV17(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); if (!(d._rev >= 14)) tidyV14(); if (!(d._rev >= 15)) tidyV15(); if (!(d._rev >= 16)) tidyV16(); if (!(d._rev >= 17)) tidyV17(); if (!(d._rev >= 18)) tidyV18(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
