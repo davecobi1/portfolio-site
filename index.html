@@ -257,7 +257,7 @@ footer a:hover{color:var(--ink)}
 .login .row{display:flex;gap:10px;margin-top:16px}
 .login .row .btn{flex:1;justify-content:center}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:14px;padding:11px 18px;border-radius:999px;z-index:120;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:tin .25s ease}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:14px;padding:11px 18px;border-radius:16px;max-width:min(560px,calc(100vw - 32px));text-align:center;line-height:1.45;z-index:120;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:tin .25s ease}
 @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
 
 /* reveal */
@@ -481,7 +481,7 @@ function merge(base, over) {
   }
   return over === undefined || over === null ? base : over;
 }
-function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+function toast(m, ms) { $$('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 2800); }
 
 let S = clone(DEFAULT);
 let EDIT = false;
@@ -815,8 +815,8 @@ function pickPhoto() { if (!EDIT) return; pickFile(f => shrinkImage(f, 900, d =>
 function pickLogo(i) { if (!EDIT) return; pickFile(f => shrinkImage(f, 160, d => { collect(); snapshot(); S.certs[i].logo = d; render(); })); }
 
 function enterEdit() { EDIT = true; document.body.classList.add('editing'); render(); toast('Edit mode on. Click any text to change it.'); }
-async function saveAndExit() { collect(); const ok = await saveToCloud(); if (ok) { EDIT = false; document.body.classList.remove('editing'); history.length = 0; render(); } }
-async function saveOnly() { collect(); await saveToCloud(); }
+async function saveAndExit() { collect(); const ok = await saveToCloud(() => saveAndExit()); if (ok) { EDIT = false; document.body.classList.remove('editing'); history.length = 0; render(); } }
+async function saveOnly() { collect(); await saveToCloud(() => saveOnly()); }
 function discard() { if (!confirmDiscard()) return; location.reload(); }
 function confirmDiscard() { return window.confirm ? window.confirm('Discard unsaved changes?') : true; }
 function downloadBackup() {
@@ -851,32 +851,75 @@ const firebaseConfig = {
 const FB_EMAIL = 'dcobi.codes@outlook.com';
 const DB_URL = firebaseConfig.databaseURL + '/portfolio/content.json';
 const AUTH_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + firebaseConfig.apiKey;
-let fbToken = null, afterLogin = null, LEGACY = null;
+const REFRESH_URL = 'https://securetoken.googleapis.com/v1/token?key=' + firebaseConfig.apiKey;
+let fbToken = null, fbRefresh = null, fbTokenAt = 0, afterLogin = null, LEGACY = null;
 
+const IN_PREVIEW = /claudeusercontent|claude\.ai|claude\.site/.test(location.hostname) || location.protocol === 'about:' || location.protocol === 'blob:';
+function loginError(code) {
+  code = String(code || '');
+  if (/TOO_MANY_ATTEMPTS/.test(code)) return 'Too many sign-in tries. Firebase has paused sign-in for this account for a while. Wait a few minutes and try again.';
+  if (/INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code)) return 'That password didn’t work.';
+  if (/USER_DISABLED/.test(code)) return 'This Firebase account is disabled. Turn it back on in the Firebase console.';
+  if (/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(code)) return 'Email and password sign-in is turned off in Firebase Authentication.';
+  if (/API_KEY|API key/i.test(code)) return 'Firebase didn’t accept this site’s key. Check the API key restrictions in Google Cloud.';
+  return 'Sign-in failed (' + (code || 'unknown') + ').';
+}
 function openLogin(then) { afterLogin = then || null; $('#login').classList.add('open'); $('#pwErr').style.display = 'none'; setTimeout(() => $('#pw').focus(), 40); }
 function closeLogin() { $('#login').classList.remove('open'); $('#pw').value = ''; }
 async function tryLogin() {
   const pw = $('#pw').value; if (!pw) return;
   $('#pwBtn').disabled = true;
+  const err = m => { $('#pwErr').textContent = m; $('#pwErr').style.display = 'block'; };
   try {
     const r = await fetch(AUTH_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: FB_EMAIL, password: pw, returnSecureToken: true }) });
     const j = await r.json();
-    if (j.idToken) { fbToken = j.idToken; closeLogin(); if (afterLogin) { const f = afterLogin; afterLogin = null; f(); } else enterEdit(); }
-    else { $('#pwErr').style.display = 'block'; $('#pw').value = ''; }
-  } catch { $('#pwErr').textContent = 'Could not reach the sign-in service. Check your connection.'; $('#pwErr').style.display = 'block'; }
+    if (j.idToken) { fbToken = j.idToken; fbRefresh = j.refreshToken || null; fbTokenAt = Date.now(); closeLogin(); if (afterLogin) { const f = afterLogin; afterLogin = null; f(); } else enterEdit(); }
+    else { err(loginError(j.error && j.error.message)); $('#pw').value = ''; }
+  } catch { err(IN_PREVIEW ? 'Signing in only works on your live site, not in this preview.' : 'Could not reach the sign-in service. Check your connection.'); }
   $('#pwBtn').disabled = false;
 }
-async function saveToCloud() {
-  if (!fbToken) { openLogin(() => saveAndExit()); return false; }
-  toast('Saving…');
+/* Firebase sign-ins last one hour. This quietly gets a fresh one, so a long editing session can still save. */
+async function refreshToken() {
+  if (!fbRefresh) return false;
+  try {
+    const r = await fetch(REFRESH_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(fbRefresh) });
+    const j = await r.json();
+    if (j.id_token) { fbToken = j.id_token; fbRefresh = j.refresh_token || fbRefresh; fbTokenAt = Date.now(); return true; }
+  } catch (e) { /* fall through */ }
+  return false;
+}
+let saving = false;
+async function saveToCloud(then) {
+  if (saving) return false;
+  if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
+  if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
+  saving = true; toast('Saving…');
   const body = clone(S); body._v = 2; body._rev = 4; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
+  const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
-    const r = await fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (r.status === 401) { fbToken = null; toast('Your session ran out. Sign in again to save.'); openLogin(() => saveAndExit()); return false; }
-    if (!r.ok) { const j = await r.json().catch(() => ({})); toast('Save failed: ' + (j.error || r.status)); return false; }
+    let r = await put();
+    if (r.status === 401 || r.status === 403) {
+      let j = await r.json().catch(() => ({}));
+      const msg = String(j.error || '');
+      if (/expired|invalid|token/i.test(msg) && await refreshToken()) { r = await put(); j = r.ok ? {} : await r.json().catch(() => ({})); }
+      if (!r.ok) {
+        console.warn('Firebase refused the save:', r.status, j.error);
+        if (/permission/i.test(String(j.error || ''))) toast('Not saved. Your Firebase database rules are blocking this save, so nothing changed online. Your edits are still on this page.', 9000);
+        else { fbToken = null; toast('Not saved. Sign in again and press Save.', 7000); openLogin(then || (() => saveOnly())); }
+        return false;
+      }
+    } else if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      console.warn('Firebase save error:', r.status, j.error);
+      toast('Not saved: ' + (j.error || ('error ' + r.status)) + '. Your edits are still on this page.', 9000);
+      return false;
+    }
     toast('✓ Saved'); return true;
-  } catch { toast('Save failed. Check your connection.'); return false; }
+  } catch (e) {
+    toast(IN_PREVIEW ? 'Saving only works on your live site, not in this preview.' : 'Not saved. Check your connection and press Save again.', 8000);
+    return false;
+  } finally { saving = false; }
 }
 /* One-time tidy for content saved before Dec 13: drops the items you asked to remove. */
 function tidyV3() {
