@@ -434,6 +434,11 @@ p.why-body{white-space:pre-line}
 @media (max-width:900px){.vgrid .vcard{flex-basis:44%}}
 @media (max-width:640px){.vgrid{margin-top:28px;gap:12px}.vgrid .vcard{flex-basis:72%}}
 
+/* Issuer logos found automatically */
+.logo .mk{position:relative;z-index:0}
+.logo img.auto{opacity:0;transition:opacity .35s ease;padding:9px;background:#fff;z-index:1}
+.logo.has-img img.auto{opacity:1}
+
 </style>
 </head>
 <body>
@@ -555,10 +560,10 @@ const DEFAULT = {
     { group: 'Tools', items: 'Git & GitHub, VS Code, OBS, DaVinci Resolve, Canva' }
   ],
   certs: [
-    { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '' },
-    { name: 'Google Data Analytics Professional Certificate', issuer: 'Google', date: 'Jul 2026', credId: 'ABCY9Y7R74Q8', url: '', mark: 'G', logo: '' },
-    { name: 'Learn SQL Basics for Data Science Specialization', issuer: 'University of California, Davis', date: 'May 2026', credId: '9DLFVHABHLT2', url: '', mark: 'UC', logo: '' },
-    { name: 'Python for Everybody Specialization', issuer: 'University of Michigan', date: 'Feb 2026', credId: 'XCU9QALIK5HL', url: '', mark: 'UM', logo: '' }
+    { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '', domain: 'deeplearning.ai' },
+    { name: 'Google Data Analytics Professional Certificate', issuer: 'Google', date: 'Jul 2026', credId: 'ABCY9Y7R74Q8', url: '', mark: 'G', logo: '', domain: 'google.com' },
+    { name: 'Learn SQL Basics for Data Science Specialization', issuer: 'University of California, Davis', date: 'May 2026', credId: '9DLFVHABHLT2', url: '', mark: 'UC', logo: '', domain: 'ucdavis.edu' },
+    { name: 'Python for Everybody Specialization', issuer: 'University of Michigan', date: 'Feb 2026', credId: 'XCU9QALIK5HL', url: '', mark: 'UM', logo: '', domain: 'umich.edu' }
   ],
   education: [
     { title: 'BSc Electrical and Electronic Engineering', place: 'Kwame Nkrumah University of Science and Technology, Kumasi', when: '2025 – 2028', body: 'Coursework in power electronics, electrical machines, digital systems, electromagnetic fields and AI in electrical engineering.' }
@@ -876,11 +881,11 @@ function renderCerts() {
   $('#certifications').innerHTML = `
     <div class="sec-head"><div><div class="label rv"><span class="n">06</span> Certifications</div><h2 class="rv">Verified <em>learning</em></h2></div></div>
     <div class="grid2">${S.certs.map((c, i) => `<div class="bz lift cert rv"><div class="core">
-      <div class="logo" onclick="pickLogo(${i})"${EDIT ? ' title="Click to upload a logo"' : ''}>${c.logo ? `<img src="${esc(c.logo)}" alt=""/>` : esc(c.mark || '')}</div>
+      <div class="logo" onclick="pickLogo(${i})"${EDIT ? ' title="Click to upload a logo"' : ''}>${certLogo(c)}</div>
       <div style="flex:1;min-width:0">${T('h4', `certs.${i}.name`, '', 'Certificate name')}${T('div', `certs.${i}.issuer`, 'iss', 'Issuer')}
         <div class="meta mono">${EDIT ? `${T('span', `certs.${i}.date`, '', 'Month YYYY')} · ID ${T('span', `certs.${i}.credId`, '', 'Credential ID')}` : esc([c.date ? 'Issued ' + c.date : '', c.credId ? 'ID ' + c.credId : ''].filter(Boolean).join(' · '))}</div>
         ${!EDIT && safeUrl(c.url) ? `<a class="verify" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" aria-label="Verify credential: ${esc(c.name || '')} (opens in a new tab)">Verify credential ${ICON.arrow}</a>` : ''}
-        <div class="ed-panel edit-only">${F(`certs.${i}.url`, 'Verify credential link (the button opens this; leave empty to hide it)', 'https://www.coursera.org/account/accomplishments/verify/…')}${F(`certs.${i}.mark`, 'Letters shown when there is no logo')}</div>
+        <div class="ed-panel edit-only">${F(`certs.${i}.url`, 'Verify credential link (the button opens this; leave empty to hide it)', 'https://www.coursera.org/account/accomplishments/verify/…')}${F(`certs.${i}.domain`, 'Issuer website for the logo, like google.com (leave empty and it is guessed from the issuer)', certDomain({ issuer: c.issuer }) || 'google.com')}${F(`certs.${i}.mark`, 'Letters shown when there is no logo')}</div>
         ${tools('certs', i, c.logo ? `<button type="button" onclick="collect();S.certs[${i}].logo='';render()">Remove logo</button>` : '')}</div></div></div>`).join('')}</div>
     <div class="edit-only"><button type="button" class="add" onclick="addItem('certs')">+ Add a certification</button></div>`;
 }
@@ -955,7 +960,7 @@ const BLANK = {
   built: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', thumb: '', next: '' },
   building: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', thumb: '', next: '' },
   'labs.series': { title: '', body: '' }, skills: { group: '', items: '' },
-  certs: { name: '', issuer: '', date: '', credId: '', url: '', mark: '', logo: '' },
+  certs: { name: '', issuer: '', date: '', credId: '', url: '', mark: '', logo: '', domain: '' },
   education: { title: '', place: '', when: '', body: '' }, experience: { title: '', place: '', when: '', body: '' }
 };
 const history = [];
@@ -1154,7 +1159,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 13; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 14; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1227,6 +1232,37 @@ function tidyV10() {
   (S.education || []).forEach(e => { if (typeof e.body === 'string') e.body = e.body.replace(/^\s*first[- ]class standing\.?\s*/i, '').replace(/\s*first[- ]class standing\.?/ig, ''); });
 }
 /* One-time fix (Dec 16): the Python for Everybody credential ID ends in 5, not S. */
+// Issuer logos: an uploaded logo wins; otherwise the issuer's site icon is fetched, and the letters stay if none is found.
+const ISSUER_SITES = [
+  [/deeplearning\.?ai/i, 'deeplearning.ai'], [/\bgoogle\b/i, 'google.com'], [/\bibm\b/i, 'ibm.com'], [/\bmeta\b/i, 'meta.com'],
+  [/microsoft/i, 'microsoft.com'], [/amazon|\baws\b/i, 'aws.amazon.com'], [/stanford/i, 'stanford.edu'], [/michigan/i, 'umich.edu'],
+  [/davis/i, 'ucdavis.edu'], [/johns hopkins/i, 'jhu.edu'], [/duke/i, 'duke.edu'], [/\bmit\b|massachusetts institute/i, 'mit.edu'],
+  [/harvard/i, 'harvard.edu'], [/imperial college/i, 'imperial.ac.uk'], [/tokyo/i, 'u-tokyo.ac.jp'], [/knust|kwame nkrumah/i, 'knust.edu.gh'],
+  [/freecodecamp/i, 'freecodecamp.org'], [/kaggle/i, 'kaggle.com'], [/datacamp/i, 'datacamp.com'], [/udemy/i, 'udemy.com'],
+  [/edx/i, 'edx.org'], [/coursera/i, 'coursera.org'], [/nvidia/i, 'nvidia.com'], [/cisco/i, 'cisco.com'], [/hubspot/i, 'hubspot.com'],
+  [/linkedin/i, 'linkedin.com'], [/alx/i, 'alxafrica.com'], [/huawei/i, 'huawei.com'], [/oracle/i, 'oracle.com'], [/salesforce/i, 'salesforce.com']
+];
+function cleanDomain(v) {
+  let d = String(v || '').trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[\/?#\s]/)[0];
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(d) ? d : '';
+}
+function certDomain(c) {
+  const own = cleanDomain(c && c.domain);
+  if (own) return own;
+  const iss = String((c && c.issuer) || '');
+  for (const [re, d] of ISSUER_SITES) if (re.test(iss)) return d;
+  return '';
+}
+function certLogo(c) {
+  if (c.logo) return `<img src="${esc(c.logo)}" alt=""/>`;
+  const d = certDomain(c), mark = `<span class="mk">${esc(c.mark || '')}</span>`;
+  if (!d) return mark;
+  const src = 'https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=' + encodeURIComponent('https://' + d);
+  return `${mark}<img class="auto" src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoBad(this)"/>`;
+}
+function logoOk(img) { if ((img.naturalWidth || 0) < 24) return logoBad(img); img.parentNode && img.parentNode.classList.add('has-img'); }
+function logoBad(img) { const p = img.parentNode; img.remove(); p && p.classList.remove('has-img'); }
+function tidyV14() { (S.certs || []).forEach(c => { if (!cleanDomain(c.domain)) c.domain = certDomain({ issuer: c.issuer }); }); }
 function tidyV13() { S.labs.body = DEFAULT.labs.body; S.labs.useChannelAbout = false; }
 function tidyV12() { S.about.title = DEFAULT.about.title; S.about.body = DEFAULT.about.body; }
 function tidyV11() { (S.certs || []).forEach(c => { if (String(c.credId || '').trim() === 'XCU9QALIKSHL') c.credId = 'XCU9QALIK5HL'; }); }
@@ -1243,7 +1279,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); if (!(d._rev >= 14)) tidyV14(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
