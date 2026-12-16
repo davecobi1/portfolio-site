@@ -549,7 +549,7 @@ const DEFAULT = {
     { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '' },
     { name: 'Google Data Analytics Professional Certificate', issuer: 'Google', date: 'Jul 2026', credId: 'ABCY9Y7R74Q8', url: '', mark: 'G', logo: '' },
     { name: 'Learn SQL Basics for Data Science Specialization', issuer: 'University of California, Davis', date: 'May 2026', credId: '9DLFVHABHLT2', url: '', mark: 'UC', logo: '' },
-    { name: 'Python for Everybody Specialization', issuer: 'University of Michigan', date: 'Feb 2026', credId: 'XCU9QALIKSHL', url: '', mark: 'UM', logo: '' }
+    { name: 'Python for Everybody Specialization', issuer: 'University of Michigan', date: 'Feb 2026', credId: 'XCU9QALIK5HL', url: '', mark: 'UM', logo: '' }
   ],
   education: [
     { title: 'BSc Electrical and Electronic Engineering', place: 'Kwame Nkrumah University of Science and Technology, Kumasi', when: '2025 – 2028', body: 'Coursework in power electronics, electrical machines, digital systems, electromagnetic fields and AI in electrical engineering.' }
@@ -1145,7 +1145,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 10; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 11; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1217,6 +1217,8 @@ function tidyV7() { S.why = clone(DEFAULT.why); }
 function tidyV10() {
   (S.education || []).forEach(e => { if (typeof e.body === 'string') e.body = e.body.replace(/^\s*first[- ]class standing\.?\s*/i, '').replace(/\s*first[- ]class standing\.?/ig, ''); });
 }
+/* One-time fix (Dec 16): the Python for Everybody credential ID ends in 5, not S. */
+function tidyV11() { (S.certs || []).forEach(c => { if (String(c.credId || '').trim() === 'XCU9QALIKSHL') c.credId = 'XCU9QALIK5HL'; }); }
 function tidyV9() {
   S.about.focus = [];
   S.facts = (S.facts || []).filter(f => !/class standing/i.test(String(f.label || '')) && !/^\s*1st\s*$/i.test(String(f.value || '')));
@@ -1230,7 +1232,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
