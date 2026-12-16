@@ -517,8 +517,8 @@ const DEFAULT = {
   ],
   links: { github: 'https://github.com/davecobi1', linkedin: 'https://www.linkedin.com/in/davecobi1', youtube: 'https://www.youtube.com/@obislab', email: '', cv: '' },
   about: {
-    title: '',
-    body: "I've been chasing electricity since primary 4. My first torchlight was exercise-book paper and two batteries, with sellotape as the switch: press it down and the LED came on, loosen it and it went dark. I once tried to make a resistor out of salt water because I didn't have one. The light dimmed, and I was sure I'd invented something. Chemistry class later told me otherwise.\n\nSomewhere along the way I swapped the candle boxes for textbooks. Now, studying Electrical and Electronic Engineering at KNUST, I'm picking the tools back up, better ones this time.\n\nWhat I can't let go of is this: in too many places across West Africa, electricity is a privilege. It comes when it wants, and when it does, it costs more than a small business can carry. It should be as ordinary as water from a tap. I could graduate, take a comfortable job and look away. I'd rather do the hard part and build the hardware and companies that make power something people stop worrying about.\n\nI don't have the years yet. What I have is the hunger to learn anything that gets me closer, and the stubbornness to keep going when it gets hard. Obi's Labs is where I document it, so one day anyone can look back and see where it started.",
+    title: 'My story in *two minutes*',
+    body: "I was in primary 4 when I fell for circuits. I walked a lot, and whenever I saw scrap on the ground with anything electrical in it, I picked it up, took it home and pulled it apart. Old torchlights that had stopped working gave me those small LEDs that shone white, and from them I built my first torchlight: paper folded into a tube to hold the batteries, with sellotape pressing the wires firmly against the positive and negative ends. The sellotape was also my switch: when I pressed it down, the wires touched the terminals and the LED came on, and when I loosened it, the circuit broke and the light went out. For the second version I got more careful. I measured the diameter of the batteries and used it to work out the length and width of a cuboid box, which I cut from an empty candle box. I didn't own a resistor, so I once tried to make one from salt water. When the light dimmed, I was sure I had invented something, until chemistry class later explained what had really happened.\n\nFor years, though, I wanted to be a doctor, so by senior high school the candle boxes had given way to textbooks. It was only when I started Electrical and Electronic Engineering at KNUST that the boy who built torchlights came back, and now I'm picking the tools up again, better ones this time.\n\nWhat keeps me going is a problem I can't let go of. In too many places across West Africa, electricity is still a privilege: it comes when it wants, and when it does come, it costs more than a small business can carry. I believe power should be as ordinary as water from a tap. I could graduate, take a comfortable job and look away, but I would rather do the hard part and build the hardware and the companies that make power something people stop worrying about.\n\nI don't have the years of experience yet, but I have the hunger to learn anything that gets me closer and the stubbornness to keep going when it gets hard. Obi's Labs is where I document that journey, so that one day anyone can look back and see where it started.",
     focus: []
   },
   why: {
@@ -1145,7 +1145,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 11; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 12; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1218,6 +1218,7 @@ function tidyV10() {
   (S.education || []).forEach(e => { if (typeof e.body === 'string') e.body = e.body.replace(/^\s*first[- ]class standing\.?\s*/i, '').replace(/\s*first[- ]class standing\.?/ig, ''); });
 }
 /* One-time fix (Dec 16): the Python for Everybody credential ID ends in 5, not S. */
+function tidyV12() { S.about.title = DEFAULT.about.title; S.about.body = DEFAULT.about.body; }
 function tidyV11() { (S.certs || []).forEach(c => { if (String(c.credId || '').trim() === 'XCU9QALIKSHL') c.credId = 'XCU9QALIK5HL'; }); }
 function tidyV9() {
   S.about.focus = [];
@@ -1232,7 +1233,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
