@@ -487,6 +487,16 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
 .cf-done b{color:var(--ink);font-weight:540;word-break:break-all}
 @media(max-width:640px){.contact .cf-wrap{padding:28px}.cf-row{grid-template-columns:1fr}.cf-meta{flex-direction:column;gap:4px}.cf-meta .cf-count{align-self:flex-end;margin-top:-20px}.cf-in{font-size:16px}}
 
+/* about read more */
+.rm{position:relative;font-size:19px;line-height:1.6;max-height:7.2em;overflow:hidden;max-width:68ch;transition:max-height .6s cubic-bezier(.2,.7,.2,1)}
+.rm .about-body{max-width:none}
+.rm-fade{position:absolute;left:0;right:0;bottom:0;height:4.5em;background:linear-gradient(rgba(244,239,230,0),var(--bg));transition:opacity .3s;pointer-events:none}
+.rm.open{max-height:300em}.rm.open .rm-fade{opacity:0}
+.rm-btn{margin-top:20px;display:inline-flex;align-items:center;gap:8px}
+.rm-btn svg{width:16px;height:16px;transition:transform .3s}
+.rm-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(max-width:640px){.rm{font-size:17.5px}}
+
 </style>
 </head>
 <body>
@@ -785,8 +795,16 @@ function renderAbout() {
   $('#about').innerHTML = `
     <div class="sec-head"><div><div class="label rv"><span class="n">01</span> About</div>${T('h2', 'about.title', 'rv')}</div></div>
     <div class="about-grid solo">
-      ${EDIT ? T('p', 'about.body', 'about-body rv', 'About you. Leave an empty line between paragraphs') : `<div class="about-body rv">${String(S.about.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div>`}
+      ${EDIT ? T('p', 'about.body', 'about-body rv', 'About you. Leave an empty line between paragraphs') : `<div class="rm-wrap rv"><div class="rm" id="aboutStory"><div class="about-body">${String(S.about.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div><div class="rm-fade" aria-hidden="true"></div></div>
+      <button class="btn btn-ink rm-btn" type="button" aria-expanded="false" aria-controls="aboutStory" onclick="toggleStory(this)"><span>Read my story</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`}
     </div>`;
+}
+
+function toggleStory(b) {
+  const r = document.getElementById('aboutStory'); if (!r) return;
+  const o = r.classList.toggle('open');
+  b.setAttribute('aria-expanded', o); b.firstElementChild.textContent = o ? 'Show less' : 'Read my story';
+  if (!o) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 function projectFields(list, i) {
