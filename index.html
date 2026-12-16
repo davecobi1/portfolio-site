@@ -407,6 +407,24 @@ p.why-body{white-space:pre-line}
 .cv-note{font-size:13px;color:var(--muted);margin-top:12px}
 .btn svg{flex:0 0 auto}
 
+/* Why I Build: accordion (view mode) */
+.why-row.acc{display:block;padding:0}
+.why-q{margin:0;font:inherit;letter-spacing:normal}
+.why-btn{width:100%;display:flex;align-items:center;gap:18px;padding:28px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;-webkit-tap-highlight-color:transparent}
+.why-btn .mono{color:var(--accent);font-size:12px;letter-spacing:.06em;flex:0 0 auto;width:22px}
+.why-t{flex:1;min-width:0;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.15;letter-spacing:-.01em;transition:color .2s}
+.why-btn:hover .why-t{color:var(--accent)}
+.why-btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.chev{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:transform .35s ease,background .2s,color .2s,border-color .2s}
+.chev svg{width:17px;height:17px}
+.why-btn:hover .chev{border-color:var(--ink)}
+.acc.open .chev{transform:rotate(180deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.why-p{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility 0s linear .4s}
+.acc.open .why-p{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s ease,visibility 0s}
+.why-in{overflow:hidden;min-height:0}
+.why-p .why-body{padding:0 58px 30px 40px;max-width:76ch}
+@media(max-width:640px){.why-btn{gap:12px;padding:22px 0}.why-btn .mono{width:18px}.why-t{font-size:22px}.chev{width:34px;height:34px}.why-p .why-body{padding:0 0 24px 30px}}
+
 </style>
 </head>
 <body>
@@ -747,6 +765,15 @@ function playBtn(vids, title, cls) {
   if (!vids.length) return '';
   return `<button type="button" class="${cls}" onclick='openVideos(${esc(JSON.stringify(vids.map(x => ({ id: x.id, title: x.title || title }))))})' aria-label="Watch the build video">${ICON.play}<span>${vids.length > 1 ? vids.length + ' build videos' : 'Watch build'}</span></button>`;
 }
+/* Why I Build: each part opens when its title is pressed. */
+const WHY_OPEN = new Set();
+function toggleWhy(i) {
+  const row = document.querySelector(`#why .acc[data-i="${i}"]`); if (!row) return;
+  const open = !WHY_OPEN.has(i);
+  if (open) WHY_OPEN.add(i); else WHY_OPEN.delete(i);
+  row.classList.toggle('open', open);
+  row.querySelector('.why-btn').setAttribute('aria-expanded', String(open));
+}
 function renderWhy() {
   const w = S.why || { title: '', parts: [] };
   const n = (w.parts || []).length;
@@ -755,9 +782,13 @@ function renderWhy() {
   $('#why').innerHTML = `
     <div class="sec-head"><div><div class="label rv"><span class="n">02</span> Why I Build</div>${T('h2', 'why.title', 'rv', 'Optional heading')}</div></div>
     <div class="bz why-card rv"><div class="core">
-      ${(w.parts || []).map((p, i) => `<article class="why-row">
+      ${(w.parts || []).map((p, i) => EDIT ? `<article class="why-row">
         <div class="why-k"><span class="mono">0${i + 1}</span>${T('h3', `why.parts.${i}.title`, '', 'Heading')}</div>
-        <div class="why-v">${EDIT ? T('p', `why.parts.${i}.body`, 'why-body', 'Your words. Leave an empty line between paragraphs') : `<div class="why-body">${String(p.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div>`}${tools('why.parts', i)}</div>
+        <div class="why-v">${T('p', `why.parts.${i}.body`, 'why-body', 'Your words. Leave an empty line between paragraphs')}${tools('why.parts', i)}</div>
+      </article>` : `<article class="why-row acc${WHY_OPEN.has(i) ? ' open' : ''}" data-i="${i}">
+        <h3 class="why-q"><button type="button" class="why-btn" id="why-b-${i}" aria-expanded="${WHY_OPEN.has(i)}" aria-controls="why-p-${i}" onclick="toggleWhy(${i})">
+          <span class="mono">0${i + 1}</span><span class="why-t">${emph(p.title || '')}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button></h3>
+        <div class="why-p" id="why-p-${i}" role="region" aria-labelledby="why-b-${i}"><div class="why-in"><div class="why-body">${String(p.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div></div></div>
       </article>`).join('')}
       <div class="edit-only" style="padding:0 6px 6px"><button type="button" class="add" onclick="addItem('why.parts')">+ Add a part</button></div>
     </div></div>`;
