@@ -438,6 +438,54 @@ p.why-body{white-space:pre-line}
 .logo .mk{position:relative;z-index:0}
 .logo img.auto{opacity:0;transition:opacity .35s ease;padding:9px;background:#fff;z-index:1}
 .logo.has-img img.auto{opacity:1}
+/* contact form v2 */
+.contact .cf-wrap{padding:44px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.contact form.cf{padding:0;display:grid;gap:14px;align-content:start}
+.cf-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cf-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.cf-topics{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.cf-topics legend{font-size:13.5px;color:var(--ink2);font-weight:520;margin-bottom:10px;padding:0}
+.cf-chip{position:relative;cursor:pointer}
+.cf-chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.cf-chip span{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--paper);font-size:13.5px;color:var(--ink2);transition:all .2s}
+.cf-chip span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background .2s}
+.cf-chip:hover span{border-color:var(--tint2)}
+.cf-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.cf-chip input:checked+span::before{background:#9fd6bd}
+.cf-chip input:focus-visible+span{box-shadow:0 0 0 4px var(--tint2)}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-f{position:relative}
+.cf-in{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:14px;padding:24px 15px 9px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28px}
+.cf-f label{position:absolute;left:16px;top:17px;font-size:15px;color:var(--muted);pointer-events:none;transform-origin:left top;transition:transform .18s ease,color .18s}
+.cf-f label em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);margin-left:4px}
+.cf-in:focus+label,.cf-in:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--ink2)}
+.cf-in:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--tint);background:#fff}
+.cf-in:hover:not(:focus){border-color:rgba(21,19,16,.26)}
+.cf-err{display:block;min-height:0;font-size:12.5px;color:var(--red);margin:0 0 0 4px;line-height:1.3}
+.cf-err:empty{display:none}
+.cf-f.bad .cf-err{margin-top:6px}
+.cf-f.bad .cf-in{border-color:var(--red);box-shadow:0 0 0 4px rgba(180,65,47,.08)}
+.cf-f.bad label{color:var(--red)}
+.cf-meta{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);margin-top:-4px}
+.cf-count{font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:nowrap}
+.cf-count.near{color:var(--red)}
+.cf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.cf-alert{border:1px solid rgba(180,65,47,.3);background:rgba(180,65,47,.07);color:#8e3324;border-radius:12px;padding:11px 14px;font-size:14px}
+.cf-send{justify-content:center;padding:15px 22px;font-size:15px;position:relative;margin-top:2px}
+.cf-send:disabled{cursor:progress;opacity:.85}
+.cf-send .cf-ic{display:inline-flex;transition:transform .2s}
+.cf-send:hover:not(:disabled) .cf-ic{transform:translate(2px,-2px)}
+.cf-spin{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(251,248,242,.35);border-top-color:var(--paper);animation:cfspin .8s linear infinite}
+.cf.sending .cf-ic{display:none}.cf.sending .cf-spin{display:inline-block}
+@keyframes cfspin{to{transform:rotate(360deg)}}
+.cf-done{text-align:center;padding:28px 8px;display:grid;justify-items:center;gap:10px;outline:none;animation:tin .4s ease}
+.cf-check{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 0 0 8px var(--tint),0 14px 30px -12px rgba(31,92,70,.6);margin-bottom:6px}
+.cf-check svg{width:28px;height:28px}
+.cf-done h3{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.cf-done p{color:var(--muted);max-width:34ch;margin-bottom:8px}
+.cf-done b{color:var(--ink);font-weight:540;word-break:break-all}
+@media(max-width:640px){.contact .cf-wrap{padding:28px}.cf-row{grid-template-columns:1fr}.cf-meta{flex-direction:column;gap:4px}.cf-meta .cf-count{align-self:flex-end;margin-top:-20px}.cf-in{font-size:16px}}
 
 </style>
 </head>
@@ -916,13 +964,7 @@ function renderContact() {
   $('#contact').innerHTML = `
     <div class="bz contact rv"><div class="core">
       <div class="left"><div class="label"><span class="n">08</span> Contact</div><div style="height:14px"></div>${T('h2', 'contact.title')}${T('p', 'contact.body')}<div class="clist">${rows.join('')}</div></div>
-      <form onsubmit="sendMessage(event)" novalidate>
-        <input class="field" id="cName" placeholder="Your name" autocomplete="name"/>
-        <input class="field" id="cEmail" type="email" placeholder="Your email" autocomplete="email"/>
-        <input class="field" id="cSubject" placeholder="Subject"/>
-        <textarea class="field" id="cMessage" placeholder="Your message"></textarea>
-        <button class="btn btn-ink" type="submit" style="justify-content:center">Send message ${ICON.arrow}</button>
-      </form>
+      <div class="cf-wrap">${contactForm()}</div>
     </div></div>`;
 }
 
@@ -938,20 +980,64 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ---------- contact form (Web3Forms) ---------- */
+const CF_TOPICS = ['Role or internship', 'Project or collaboration', 'Something else'];
+const CF_MAX = 2000;
+let CF_LAST = null;
+function cfField(id, label, type, ac, req, extra) {
+  const tag = type === 'textarea' ? `<textarea class="cf-in" id="${id}" placeholder=" " maxlength="${CF_MAX}" rows="6"${extra || ''} aria-describedby="${id}-err"></textarea>`
+    : `<input class="cf-in" id="${id}" type="${type}" placeholder=" "${ac ? ` autocomplete="${ac}"` : ''}${extra || ''} aria-describedby="${id}-err"/>`;
+  return `<div class="cf-f${type === 'textarea' ? ' cf-area' : ''}">${tag}<label for="${id}">${label}${req ? '' : ' <em>optional</em>'}</label><small class="cf-err" id="${id}-err" aria-live="polite"></small></div>`;
+}
+function contactForm() {
+  return `<form class="cf" onsubmit="sendMessage(event)" novalidate>
+    <div class="cf-head"><span class="cf-dot"></span><span>Send a message</span></div>
+    <fieldset class="cf-topics"><legend>What is it about?</legend>
+      ${CF_TOPICS.map((t, i) => `<label class="cf-chip"><input type="radio" name="cTopic" value="${esc(t)}"${i === 0 ? ' checked' : ''}/><span>${esc(t)}</span></label>`).join('')}
+    </fieldset>
+    <div class="cf-row">${cfField('cName', 'Your name', 'text', 'name', true)}${cfField('cEmail', 'Your email', 'email', 'email', true, ' inputmode="email"')}</div>
+    ${cfField('cSubject', 'Subject', 'text', 'off', false)}
+    ${cfField('cMessage', 'Your message', 'textarea', '', true, ' oninput="cfCount(this)"')}
+    <div class="cf-meta"><span>Your details are only used to reply to you.</span><span class="cf-count" id="cfCount">0 / ${CF_MAX}</span></div>
+    <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+    <div class="cf-alert" id="cfAlert" role="alert" hidden></div>
+    <button class="btn btn-ink cf-send" type="submit"><span class="cf-lbl">Send message</span><span class="cf-ic">${ICON.arrow}</span><span class="cf-spin" aria-hidden="true"></span></button>
+  </form>`;
+}
+function cfCount(t) { const c = $('#cfCount'); if (c) { c.textContent = `${t.value.length} / ${CF_MAX}`; c.classList.toggle('near', t.value.length > CF_MAX * .9); } }
+function cfSetErr(el, msg) { const f = el.closest('.cf-f'); f.classList.toggle('bad', !!msg); el.setAttribute('aria-invalid', msg ? 'true' : 'false'); $('#' + el.id + '-err').textContent = msg || ''; }
+function cfReset() { $('.cf-wrap').innerHTML = contactForm(); const n = $('#cName'); if (n) n.focus(); }
 async function sendMessage(e) {
   e.preventDefault();
-  const f = ['cName', 'cEmail', 'cSubject', 'cMessage'].map(id => $('#' + id));
-  let ok = true;
-  f.forEach(i => { const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)); i.classList.toggle('bad', bad); if (bad) ok = false; });
-  if (!ok) { toast('Please fill in every field'); return; }
-  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+  const form = e.target, g = id => $('#' + id);
+  const name = g('cName'), email = g('cEmail'), subj = g('cSubject'), msg = g('cMessage');
+  const checks = [[name, v => v ? '' : 'Please add your name.'], [email, v => !v ? 'Please add your email so I can reply.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email doesn’t look right.')], [msg, v => v.length >= 10 ? '' : (v ? 'A little more detail, please (10 characters or more).' : 'Please write a message.')]];
+  let first = null;
+  checks.forEach(([el, fn]) => { const m = fn(el.value.trim()); cfSetErr(el, m); if (m && !first) first = el; });
+  const alert = g('cfAlert'); alert.hidden = true;
+  if (first) { first.focus(); return; }
+  const hp = form.querySelector('.cf-hp'); if (hp && hp.checked) return;
+  const topic = (form.querySelector('input[name=cTopic]:checked') || {}).value || CF_TOPICS[2];
+  const btn = form.querySelector('.cf-send'); btn.disabled = true; form.classList.add('sending'); btn.querySelector('.cf-lbl').textContent = 'Sending…';
+  const payload = { access_key: (S.links.formKey || '').trim() || DEFAULT.links.formKey, from_name: 'Portfolio contact form', subject: `Portfolio: ${topic}${subj.value.trim() ? ' · ' + subj.value.trim() : ''}`, topic, name: name.value.trim(), email: email.value.trim(), message: msg.value.trim(), botcheck: false };
+  if (subj.value.trim()) payload.message_subject = subj.value.trim();
+  let ok = false, err = '';
   try {
-    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: (S.links.formKey || '').trim() || DEFAULT.links.formKey, name: f[0].value, email: f[1].value, subject: f[2].value, message: f[3].value }) });
-    const j = await r.json();
-    if (j.success) { toast('Message sent. Thank you!'); f.forEach(i => i.value = ''); } else toast('Something went wrong. Please try again.');
-  } catch { toast('Network error. Please try again.'); }
-  btn.disabled = false; btn.firstChild.textContent = 'Send message ';
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+    const j = await r.json().catch(() => ({}));
+    ok = !!j.success; if (!ok) err = 'Your message didn’t go through. Please try again in a moment.';
+  } catch { err = 'Couldn’t reach the server. Check your connection and try again.'; }
+  if (ok) {
+    CF_LAST = { name: payload.name.split(/\s+/)[0], email: payload.email };
+    $('.cf-wrap').innerHTML = `<div class="cf-done" role="status" tabindex="-1">
+      <div class="cf-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Message sent</h3>
+      <p>Thanks, ${esc(CF_LAST.name)}. I’ll reply to <b>${esc(CF_LAST.email)}</b>.</p>
+      <button type="button" class="btn btn-line" onclick="cfReset()">Send another message</button></div>`;
+    const d = $('.cf-done'); if (d) d.focus();
+    return;
+  }
+  btn.disabled = false; form.classList.remove('sending'); btn.querySelector('.cf-lbl').textContent = 'Try again';
+  alert.textContent = err; alert.hidden = false;
 }
 
 /* ---------- edit mode ---------- */
