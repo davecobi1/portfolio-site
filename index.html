@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>David Obi portfolio</title>
-<meta name="description" content="David Obi: electrical and electronic engineering student at KNUST working toward stable, reliable electricity for Africa’s industries. Projects, YouTube, certifications and CV."/>
-<meta name="claude:search" content="Personal portfolio of an electrical engineering student focused on reliable energy for Africa, using data and machine learning as tools: projects built and in progress with YouTube build videos, a YouTube channel section, skills, certifications, CV and a contact form. Warm cream page, Geist type with serif italic accents, deep green accent, double-border cards."/>
+<meta name="description" content="David Obi: Electrical and Electronic Engineering student at KNUST. From sellotape switches to the grid. Projects, YouTube, certifications and CV."/>
+<meta name="claude:search" content="Personal portfolio of an electrical engineering student with a personal story about electricity: projects built and in progress with YouTube build videos, a YouTube channel section, skills, certifications, CV and a contact form. Warm cream page, Geist type with serif italic accents, deep green accent, double-border cards."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
@@ -79,7 +79,10 @@ h1 em,h2 em,h3 em,.em{font-family:var(--serif);font-style:italic;font-weight:400
 .hero{padding:150px 0 0;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);padding:6px 14px 6px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.5)}
 .hero .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--tint)}
-.hero h1{font-size:clamp(58px,8.4vw,116px);font-weight:600;letter-spacing:-.05em;line-height:.92;color:var(--ink)}
+.hero .kicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:26px}
+.hero .kicker::before{content:"";width:28px;height:1px;background:var(--accent)}
+.hero .kicker .sep{color:var(--accent);letter-spacing:0}
+.hero h1{font-size:clamp(52px,6.6vw,92px);font-weight:600;letter-spacing:-.045em;line-height:.98;color:var(--ink);max-width:12ch;text-wrap:balance}
 .hero h1 em{letter-spacing:-.02em;padding-right:.04em}
 .hero .tagline{font-size:clamp(21px,2.3vw,28px);font-weight:450;color:var(--ink2);letter-spacing:-.022em;line-height:1.3;max-width:26ch;margin-top:26px}
 .hero .tagline em{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:400;font-size:1.08em;letter-spacing:-.005em}
@@ -90,25 +93,23 @@ h1 em,h2 em,h3 em,.em{font-family:var(--serif);font-style:italic;font-weight:400
 .socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink2);transition:all .2s;background:rgba(255,255,255,.4)}
 .socials a:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
 .socials svg{width:16px;height:16px}
-.portrait{width:100%;max-width:370px;justify-self:end;position:relative;padding:18px 18px 30px 0}
-.portrait .back{position:absolute;inset:34px 0 8px 30px;border-radius:34px;background:linear-gradient(160deg,var(--tint2),rgba(167,119,58,.14));border:1px solid var(--line);transform:rotate(3.5deg)}
-.portrait .frame{position:relative;border-radius:34px;padding:9px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(239,233,221,.9));box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(21,19,16,.05),0 30px 60px -28px rgba(21,19,16,.45)}
-.portrait .frame::before{content:"";position:absolute;inset:0;border-radius:34px;padding:1.2px;background:conic-gradient(from 200deg,var(--accent),#c9a46a 25%,rgba(255,255,255,.2) 45%,rgba(21,19,16,.12) 70%,var(--accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-.portrait .core{position:relative;border-radius:26px;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 15%,#efe6d4,#d6cab3);box-shadow:inset 0 0 0 1px rgba(21,19,16,.1)}
-.portrait .core::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 30%,transparent 70%,rgba(21,19,16,.18));pointer-events:none}
+.portrait{width:100%;max-width:300px;justify-self:end;align-self:center;position:relative;padding:22px}
+.portrait .back{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(31,92,70,.35);animation:orbit 60s linear infinite}
+.portrait .back::after{content:"";position:absolute;top:12%;right:9%;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--tint2)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.portrait .frame{position:relative;border-radius:50%;padding:7px;background:linear-gradient(150deg,#fff,#ece4d4);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(21,19,16,.06),0 34px 60px -28px rgba(21,19,16,.5)}
+.portrait .frame::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:conic-gradient(from 210deg,var(--accent),#c9a46a 28%,rgba(255,255,255,.3) 50%,#c9a46a 72%,var(--accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.portrait .core{position:relative;border-radius:50%;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 15%,#efe6d4,#d6cab3);box-shadow:inset 0 0 0 1px rgba(21,19,16,.1)}
+.portrait .core::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(90% 90% at 50% 30%,transparent 60%,rgba(21,19,16,.22));pointer-events:none}
 .portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.portrait .mono-mark{font-family:var(--serif);font-style:italic;font-size:120px;color:rgba(21,19,16,.2);line-height:1}
-.portrait .tick{position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;border-width:0;opacity:.85}
-.portrait .tick.a{top:-7px;left:-7px;border-top-width:2px;border-left-width:2px;border-top-left-radius:10px}
-.portrait .tick.b{top:-7px;right:-7px;border-top-width:2px;border-right-width:2px;border-top-right-radius:10px}
-.portrait .tick.c{bottom:-7px;left:-7px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:10px}
-.portrait .tick.d{bottom:-7px;right:-7px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:10px}
-.portrait .badge{position:absolute;left:-22px;bottom:4px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;text-decoration:none;background:rgba(251,248,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,0 14px 30px -14px rgba(21,19,16,.45);z-index:2}
-.portrait .badge .ic{width:30px;height:30px;border-radius:50%;background:#e1352b;display:grid;place-items:center}
-.portrait .badge .ic svg{width:14px;height:14px;fill:#fff}
-.portrait .badge b{display:block;font-size:13px;font-weight:560;color:var(--ink);line-height:1.15}
-.portrait .badge small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.2}
-.portrait .cap{display:flex;justify-content:space-between;margin-top:14px;padding:0 6px}
+.portrait .mono-mark{font-family:var(--serif);font-style:italic;font-size:96px;color:rgba(21,19,16,.2);line-height:1}
+.portrait .tick{display:none}
+.portrait .badge{position:absolute;left:-6px;bottom:20px;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:999px;text-decoration:none;background:rgba(251,248,242,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);box-shadow:inset 0 1px 0 #fff,0 14px 30px -14px rgba(21,19,16,.45);z-index:2}
+.portrait .badge .ic{width:28px;height:28px;border-radius:50%;background:#e1352b;display:grid;place-items:center}
+.portrait .badge .ic svg{width:13px;height:13px;fill:#fff}
+.portrait .badge b{display:block;font-size:12.5px;font-weight:560;color:var(--ink);line-height:1.15}
+.portrait .badge small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.2}
+.portrait .cap{display:flex;justify-content:center;gap:12px;margin-top:14px;padding:0 6px;text-align:center}
 .facts{margin-top:72px}
 .facts .core{display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
 .fact{padding:26px 26px 24px;border-left:1px solid var(--line)}
@@ -119,6 +120,8 @@ h1 em,h2 em,h3 em,.em{font-family:var(--serif);font-style:italic;font-weight:400
 /* about */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .about-body{font-size:19px;line-height:1.6;color:var(--ink2)}
+div.about-body p+p{margin-top:1.05em}
+p.about-body{white-space:pre-line}
 .focus{display:grid;gap:12px}
 .focus .core{padding:22px 24px}
 .focus h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px;display:flex;gap:12px;align-items:baseline}
@@ -296,7 +299,7 @@ body.editing .hud{display:block}
 /* responsive */
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;gap:40px;padding-top:120px}
-  .portrait{justify-self:start;max-width:320px;margin-left:22px}
+  .portrait{justify-self:start;max-width:250px;margin-left:0}
   .grid3,.vgrid{grid-template-columns:1fr 1fr}
   .about-grid,.cv-grid,.contact .core{grid-template-columns:1fr}
   .contact .left{border-right:0;border-bottom:1px solid var(--line)}
@@ -316,7 +319,7 @@ body.editing .hud{display:block}
   .brow .thumb{width:100%}
   .labs{padding:48px 22px;border-radius:24px}
   .contact .left,.contact form{padding:28px}
-  .hero h1{font-size:54px}
+  .hero h1{font-size:clamp(40px,11.5vw,52px);max-width:none}.hero .kicker{font-size:11.5px;letter-spacing:.16em;margin-bottom:20px}
   .hud{left:12px;right:12px;width:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -325,7 +328,61 @@ body.editing .hud{display:block}
 .ed-panel .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#cfc8bb;flex-direction:row!important}
 .ed-panel .chk input{width:auto!important;margin-top:3px}
 body.editing .portrait .badge{pointer-events:none;opacity:.6}
-@media(max-width:640px){.facts[data-n="3"] .core{grid-template-columns:1fr}.facts[data-n="3"] .fact{border-left:0!important}.facts[data-n="3"] .fact+.fact{border-top:1px solid var(--line)!important}.portrait .badge{left:-10px}.portrait .back{inset:26px 0 8px 22px}}
+@media(max-width:640px){.portrait{max-width:220px}.facts[data-n="3"] .core{grid-template-columns:1fr}.facts[data-n="3"] .fact{border-left:0!important}.facts[data-n="3"] .fact+.fact{border-top:1px solid var(--line)!important}.portrait .badge{left:-4px}}
+
+/* project cover cards: thumbnail blended behind the text */
+.card.cover .core{background:#12110f;border-color:rgba(21,19,16,.4);justify-content:flex-end;min-height:440px;isolation:isolate}
+.cv-bg{position:absolute;inset:0;z-index:-2}
+.cv-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card.cover:hover .cv-bg img{transform:scale(1.07)}
+.cv-fallback{position:absolute;inset:0;background:radial-gradient(110% 70% at 85% 0%,rgba(44,122,93,.75),rgba(18,17,15,0) 60%),radial-gradient(80% 60% at 0% 100%,rgba(201,164,106,.25),rgba(18,17,15,0) 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),#12110f}
+.cv-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,13,11,.05) 0%,rgba(14,13,11,.12) 28%,rgba(14,13,11,.72) 58%,rgba(14,13,11,.95) 100%)}
+.card.cover .body{position:relative;flex:0 0 auto;padding:26px 24px 22px}
+.card.cover .body::before{content:"";position:absolute;inset:-70px 0 0;z-index:-1;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);-webkit-mask:linear-gradient(180deg,transparent,#000 38%);mask:linear-gradient(180deg,transparent,#000 38%)}
+.card.cover .cat{color:#9fd6bc}
+.card.cover h4{color:#fbf8f2;font-size:22px}
+.card.cover p{color:rgba(251,248,242,.78)}
+.card.cover .tags .chip{color:rgba(251,248,242,.85);border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.card.cover .links a{color:#fbf8f2;border-color:rgba(255,255,255,.3)}
+.card.cover .links a:hover{border-color:#fff}
+.card.cover .tools button{color:#fbf8f2;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.card.cover .ed-panel{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.card.cover .ed-panel label{color:rgba(251,248,242,.7)}
+.cv-play,.th-play{position:absolute;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);background:rgba(18,17,15,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:12.5px;font-weight:540;border-radius:999px;cursor:pointer;transition:background .25s,transform .25s}
+.cv-play{top:16px;right:16px;padding:7px 14px 7px 8px}
+.cv-play svg,.th-play svg{width:20px;height:20px;padding:5px;border-radius:50%;background:#fff;fill:#12110f}
+.cv-play:hover,.th-play:hover{background:rgba(18,17,15,.7);transform:translateY(-1px)}
+.brow{position:relative;overflow:hidden}
+.brow>*{position:relative;z-index:1}
+.brow>.brow-bg{position:absolute;inset:0 0 0 40%;z-index:0;opacity:.16;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+.brow-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.brow .thumb{position:relative;aspect-ratio:16/10;background:#12110f;box-shadow:0 14px 30px -18px rgba(21,19,16,.5)}
+.brow .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.th-play{left:10px;bottom:10px;padding:5px 11px 5px 5px;font-size:11.5px}
+.thumb-ed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:11px}
+.thumb-ed button{font:inherit;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer}
+.thumb-ed button.del{color:#a3342b}
+.thumb-ed small{flex-basis:100%;opacity:.75;font-size:11px}
+.card.cover .thumb-ed{color:rgba(251,248,242,.8)}
+@media(max-width:640px){.card.cover .core{min-height:380px}}
+
+.empty-work .core{display:flex;align-items:center;gap:16px;padding:30px 28px;background:linear-gradient(120deg,var(--paper),#f1ebdf)}
+.empty-work p{font-size:18px;color:var(--ink2);letter-spacing:-.01em;margin:0}
+.empty-work .pulse{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--tint2);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,92,70,.35)}100%{box-shadow:0 0 0 14px rgba(31,92,70,0)}}
+
+/* Why I build */
+.why-card .core{padding:8px 34px}
+.why-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding:34px 0;border-top:1px solid var(--line)}
+.why-row:first-child{border-top:0}
+.why-k{display:flex;flex-direction:column;gap:12px}
+.why-k .mono{color:var(--accent);font-size:12px;letter-spacing:.06em}
+.why-k h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.01em;color:var(--ink);max-width:14ch}
+.why-body{font-size:17.5px;line-height:1.65;color:var(--ink2)}
+div.why-body p+p{margin-top:1em}
+p.why-body{white-space:pre-line}
+@media(max-width:960px){.why-row{grid-template-columns:1fr;gap:14px;padding:28px 0}.why-k h3{max-width:none}}
+@media(max-width:640px){.why-card .core{padding:4px 20px}.why-row{padding:24px 0}.why-k h3{font-size:25px}.why-body{font-size:16.5px;line-height:1.6}}
 
 </style>
 </head>
@@ -334,6 +391,7 @@ body.editing .portrait .badge{pointer-events:none;opacity:.6}
 
 <nav class="nav" aria-label="Sections">
   <a href="#about">About</a>
+  <a href="#why">Why I Build</a>
   <a href="#work">Work</a>
   <a href="#labs">YouTube</a>
   <a href="#skills">Skills</a>
@@ -346,6 +404,7 @@ body.editing .portrait .badge{pointer-events:none;opacity:.6}
   <header class="hero" id="hero"></header>
   <div class="bz facts rv" id="facts"></div>
   <section class="section" id="about" data-nav></section>
+  <section class="section" id="why" data-nav></section>
   <section class="section" id="work" data-nav></section>
   <section class="labs rv" id="labs" data-nav></section>
   <section class="section" id="skills" data-nav></section>
@@ -405,9 +464,10 @@ const DEFAULT = {
   settings: { accent: '#1f5c46', builtVisible: 3, youtubeHandle: 'obislab', youtubeChannelId: '' },
   hero: {
     eyebrow: '',
-    name: 'David *Obi*',
-    headline: 'Working toward *stable, reliable electricity* for Africa’s industries.',
-    intro: 'Third-year Electrical and Electronic Engineering student at KNUST with first-class standing. Energy is my field. I use data analytics to see what a problem is really saying, and machine learning to get more done, and I share what I learn on my YouTube channel, Obi’s Labs.',
+    name: 'David Obi',
+    role: 'EEE, KNUST',
+    headline: "From sellotape switches to *the grid*.",
+    intro: '',
     photo: '', caption: '', monogram: 'DO'
   },
   facts: [
@@ -417,24 +477,26 @@ const DEFAULT = {
   ],
   links: { github: 'https://github.com/davecobi1', linkedin: 'https://www.linkedin.com/in/davecobi1', youtube: 'https://www.youtube.com/@obislab', email: '', cv: '' },
   about: {
-    title: 'Energy for Africa’s *industrial rise*',
-    body: 'I believe Africa can become one of the strongest continents in the world: stable, and sufficient on its own. That takes infrastructure, and one of the most important pieces is energy. Because of my field, that’s where my work goes: stable, reliable power for industry. A degree alone won’t get me there, so alongside electrical engineering I’m learning data analytics, to find the insight in a problem, and machine learning, to make myself far more productive. In time I want to build products and companies that give Africa electricity it can depend on, and make the world a better place along the way.',
+    title: '',
+    body: "I've been chasing electricity since primary 4. My first torchlight was exercise-book paper and two batteries, with sellotape as the switch: press it down and the LED came on, loosen it and it went dark. I once tried to make a resistor out of salt water because I didn't have one. The light dimmed, and I was sure I'd invented something. Chemistry class later told me otherwise.\n\nSomewhere along the way I swapped the candle boxes for textbooks. Now, studying Electrical and Electronic Engineering at KNUST, I'm picking the tools back up, better ones this time.\n\nWhat I can't let go of is this: in too many places across West Africa, electricity is a privilege. It comes when it wants, and when it does, it costs more than a small business can carry. It should be as ordinary as water from a tap. I could graduate, take a comfortable job and look away. I'd rather do the hard part and build the hardware and companies that make power something people stop worrying about.\n\nI don't have the years yet. What I have is the hunger to learn anything that gets me closer, and the stubbornness to keep going when it gets hard. Obi's Labs is where I document it, so one day anyone can look back and see where it started.",
     focus: [
       { title: 'Electrical energy', body: 'The core of my work. Power electronics, electrical machines and electromagnetic fields at KNUST: the groundwork for power that industry can rely on.' },
       { title: 'Data analytics', body: 'Cleaning and exploring real data in Python, pandas and SQL to see what is really happening in a problem, before deciding what to build.' },
-      { title: 'Machine learning', body: 'Models that take routine work off my hands, starting with forecasting hourly electricity demand in my AI in Electrical Engineering course.' }
+      { title: 'Machine learning', body: 'Models that take routine work off my hands, so more of my time goes into the engineering itself.' }
     ]
   },
-  work: { title: 'Things I’ve *built*, and what’s on the bench', intro: 'Every project links to its code or write-up. When I post a build video on YouTube, it shows up on the project by itself.' },
-  built: [
-    { category: 'Python · Web scraping', title: 'Books to Scrape web scraper', summary: 'A scraper that pages through books.toscrape.com and saves each book’s title, rating, price and availability to CSV, with retry logic, UTF-8 handling and clean price and rating parsing.', tags: 'Python, requests, BeautifulSoup, pandas', repo: '', demo: '', video: '', ytTag: '#bookscraper', next: '' },
-    { category: 'Digital electronics · Hardware', title: 'Modulo-14 counter', summary: 'A synchronous counter designed with JK flip-flops that counts from 0 to 13 and drives two 7-segment displays, built for my digital systems course.', tags: 'JK flip-flops, Sequential logic, 7-segment displays', repo: '', demo: '', video: '', ytTag: '#mod14counter', next: '' },
-    { category: 'Data analysis · Course project', title: 'CoffeeKing market analysis', summary: 'Analysed the Yelp Nashville dataset for a fictional coffee-shop client, and took the project through every milestone to a final presentation.', tags: 'Data analysis, Yelp dataset, Presentation', repo: '', demo: '', video: '', ytTag: '#coffeeking', next: '' }
-  ],
-  building: [
-    { category: 'Machine learning · Group project', title: 'Hourly electricity load forecasting', summary: 'Forecasting hourly electricity demand from real grid data with my AI in Electrical Engineering course group.', tags: 'Python, Time series, Regression', repo: '', demo: '', video: '', ytTag: '#loadforecast', next: 'Settle on a real hourly load dataset and set a baseline model.' },
-    { category: 'Deep learning · Group project', title: 'Image recognition model', summary: 'Our second group project for the same course: a deep-learning model that recognises images.', tags: 'Deep learning, Computer vision', repo: '', demo: '', video: '', ytTag: '#imagerecognition', next: 'Pick the problem and the dataset.' }
-  ],
+  why: {
+    title: '',
+    parts: [
+      { title: "The moment it clicked", body: "In 2025 I spent a few weeks in a West African city where the lights went off more than they stayed on. Every evening I'd watch people plan their lives around when the power might come back. When it did come, it cost so much that I kept asking myself how any shop stayed open. Then I learned that the same country was exporting electricity to its neighbours. I couldn't stop thinking about it: if the one selling power is struggling, what is it like for the ones buying it? I came back to school with that question and haven't been able to put it down." },
+      { title: "The bet I'm making", body: "On that trip, everyone was paying with cards and apps. Payments had been solved a hundred times over, yet nobody could keep a fridge running through the night. That stuck with me. No factory, mine or chip plant runs on an app. It runs on power that shows up every hour of every day. If Africa's industrial age comes, it will stand on the people who built the foundations. I want to be one of them, even if it's the slower, harder road." },
+      { title: "Ten years from now", body: "I want to see a West African power grid that people trust, and companies lining up to generate power because they know it's worth it. I've started sketching one piece of that puzzle, something that makes the system fairer for everyone who puts power into it. It's early, and I'm keeping it close for now. What I do know is that I'll learn whatever it takes to get there. Nothing I learn goes to waste." },
+      { title: "If you're a young African engineer reading this", body: "I've felt the pull to leave too. But the problems here are hard, and that's exactly why they're worth staying for. Invest in your mind, pick something difficult and stay with it. When the boom comes, I want us to be the ones who built it." }
+    ]
+  },
+  work: { title: 'What I *build*', intro: 'Every project comes with its code and a build video on YouTube, so you can see how it was made.', empty: 'My first builds are on the way, each with its own build video on YouTube.' },
+  built: [],
+  building: [],
   labs: {
     title: 'Obi’s *Labs*',
     body: 'My YouTube channel on programming, AI and electrical engineering: understanding how things work, building useful projects, and applying technology to real problems.',
@@ -445,7 +507,7 @@ const DEFAULT = {
     { group: 'Languages & data', items: 'Python, SQL, pandas, Matplotlib, seaborn, Tableau Public' },
     { group: 'Machine learning', items: 'scikit-learn, Google Colab' },
     { group: 'Engineering', items: 'Digital logic design, Power electronics, Electrical machines, Electromagnetic fields' },
-    { group: 'Tools', items: 'Git & GitHub, VS Code, requests, BeautifulSoup, OBS, DaVinci Resolve, Canva' }
+    { group: 'Tools', items: 'Git & GitHub, VS Code, OBS, DaVinci Resolve, Canva' }
   ],
   certs: [
     { name: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI · Stanford Online', date: 'Sep 2026', credId: 'LMG8RSBVIIOK', url: '', mark: 'DL', logo: '' },
@@ -573,7 +635,7 @@ async function loadFeed() {
 /* ---------- render ---------- */
 function render() {
   document.documentElement.style.setProperty('--accent', S.settings.accent || '#1f5c46');
-  renderHero(); renderAbout(); renderWork(); renderLabs(); renderSkills(); renderCerts(); renderCV(); renderContact();
+  renderHero(); renderAbout(); renderWhy(); renderWork(); renderLabs(); renderSkills(); renderCerts(); renderCV(); renderContact();
   $('#footName').textContent = (S.footer.name || '') + ' · © ' + new Date().getFullYear();
   observe();
 }
@@ -585,10 +647,10 @@ function renderHero() {
   $('#hero').innerHTML = `
   <div>
     <div class="rv">${EDIT ? `<span class="eyebrow"><i></i>${T('span', 'hero.eyebrow')}</span>` : (h.eyebrow ? `<span class="eyebrow"><i></i><span>${esc(h.eyebrow)}</span></span>` : '')}</div>
-    ${T('h1', 'hero.name', 'rv', 'Your name. Put *stars* round a word for the italic')}
+    <p class="kicker rv">${T('span', 'hero.name', '', 'Your name')}${EDIT || (String(h.name || '').trim() && String(h.role || '').trim()) ? ' <span class="sep">·</span> ' : ''}${T('span', 'hero.role', '', 'Course, school')}</p>
+    ${T('h1', 'hero.headline', 'rv', 'Your headline. Put *stars* round words for the italic accent')}
     <div class="rule rv"></div>
-    ${T('p', 'hero.headline', 'tagline rv', 'One line on what you do. Put *stars* round words for the italic accent')}
-    ${T('p', 'hero.intro', 'intro rv', 'Two or three sentences about you')}
+    ${T('p', 'hero.intro', 'intro rv', 'A line about you, optional')}
     <div class="actions rv">
       <a class="btn btn-ink" href="#work">See my work ${ICON.arrow}</a>
       <a class="btn btn-line" href="#contact">Get in touch</a>
@@ -619,14 +681,21 @@ function renderAbout() {
   $('#about').innerHTML = `
     <div class="sec-head"><div><div class="label rv"><span class="n">01</span> About</div>${T('h2', 'about.title', 'rv')}</div></div>
     <div class="about-grid">
-      ${T('p', 'about.body', 'about-body rv', 'About you')}
+      ${EDIT ? T('p', 'about.body', 'about-body rv', 'About you. Leave an empty line between paragraphs') : `<div class="about-body rv">${String(S.about.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div>`}
       <div class="focus">${a.focus.map((f, i) => `<div class="bz rv"><div class="core"><h3><span class="mono">0${i + 1}</span>${T('span', `about.focus.${i}.title`)}</h3>${T('p', `about.focus.${i}.body`)}${tools('about.focus', i)}</div></div>`).join('')}
         <div class="edit-only"><button type="button" class="add" onclick="addItem('about.focus')">+ Add a focus area</button></div></div>
     </div>`;
 }
 
 function projectFields(list, i) {
+  const th = String(getK(S, `${list}.${i}.thumb`) || '');
+  const up = th.startsWith('data:');
   return `<div class="ed-panel edit-only">
+    <div class="thumb-ed"><span>Thumbnail</span>
+      <button type="button" onclick="pickThumb('${list}',${i})">${th ? 'Change image' : 'Upload image'}</button>
+      ${th ? `<button type="button" class="del" onclick="clearThumb('${list}',${i})">Remove</button>` : ''}
+      <small>${th ? (up ? 'Your uploaded image is in use.' : 'Using the image link below.') : 'No image yet. A linked YouTube video\u2019s thumbnail is used if there is one.'}</small></div>
+    ${up ? '' : F(`${list}.${i}.thumb`, 'Or paste an image link', 'https://…/thumbnail.jpg')}
     ${F(`${list}.${i}.tags`, 'Tags (comma separated)')}
     ${F(`${list}.${i}.repo`, 'GitHub / code link', 'https://github.com/…')}
     ${F(`${list}.${i}.demo`, 'Live demo or write-up link', 'https://…')}
@@ -642,12 +711,44 @@ function linkRow(p) {
 }
 const tagHTML = s => { const t = String(s || '').split(',').map(x => x.trim()).filter(Boolean); return t.length ? `<div class="tags view-only">${t.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''; };
 
+function coverSrc(p, vids) {
+  const t = String(p.thumb || '');
+  if (t.startsWith('data:image/') || safeUrl(t)) return t.startsWith('data:image/') ? t : safeUrl(t);
+  return vids.length ? `https://i.ytimg.com/vi/${vids[0].id}/maxresdefault.jpg` : '';
+}
+function coverImg(src) {
+  if (!src) return '<div class="cv-fallback"></div>';
+  const yt = src.includes('i.ytimg.com');
+  return `<img src="${esc(src)}" alt="" loading="lazy"${yt ? ` onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')"` : ''}/>`;
+}
+function playBtn(vids, title, cls) {
+  if (!vids.length) return '';
+  return `<button type="button" class="${cls}" onclick='openVideos(${esc(JSON.stringify(vids.map(x => ({ id: x.id, title: x.title || title }))))})' aria-label="Watch the build video">${ICON.play}<span>${vids.length > 1 ? vids.length + ' build videos' : 'Watch build'}</span></button>`;
+}
+function renderWhy() {
+  const w = S.why || { title: '', parts: [] };
+  const n = (w.parts || []).length;
+  if (!EDIT && !n) { $('#why').innerHTML = ''; $('#why').hidden = true; return; }
+  $('#why').hidden = false;
+  $('#why').innerHTML = `
+    <div class="sec-head"><div><div class="label rv"><span class="n">02</span> Why I Build</div>${T('h2', 'why.title', 'rv', 'Optional heading')}</div></div>
+    <div class="bz why-card rv"><div class="core">
+      ${(w.parts || []).map((p, i) => `<article class="why-row">
+        <div class="why-k"><span class="mono">0${i + 1}</span>${T('h3', `why.parts.${i}.title`, '', 'Heading')}</div>
+        <div class="why-v">${EDIT ? T('p', `why.parts.${i}.body`, 'why-body', 'Your words. Leave an empty line between paragraphs') : `<div class="why-body">${String(p.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${emph(x)}</p>`).join('')}</div>`}${tools('why.parts', i)}</div>
+      </article>`).join('')}
+      <div class="edit-only" style="padding:0 6px 6px"><button type="button" class="add" onclick="addItem('why.parts')">+ Add a part</button></div>
+    </div></div>`;
+}
+
 function renderWork() {
   const limit = Math.max(1, +S.settings.builtVisible || 3);
   const builtCards = S.built.map((p, i) => {
     const hidden = !EDIT && !showAllBuilt && i >= limit;
-    return `<div class="bz lift card rv${hidden ? ' hide' : ''}"><div class="core">
-      ${EDIT ? '' : mediaHTML(videosFor(p), p.title)}
+    const vids = videosFor(p);
+    return `<div class="bz lift card cover rv${hidden ? ' hide' : ''}"><div class="core">
+      <div class="cv-bg">${coverImg(coverSrc(p, vids))}</div><div class="cv-shade"></div>
+      ${EDIT ? '' : playBtn(vids, p.title, 'cv-play')}
       <div class="body">${T('div', `built.${i}.category`, 'cat', 'Category')}${T('h4', `built.${i}.title`, '', 'Project name')}${T('p', `built.${i}.summary`, '', 'What it is, what you did, the result')}
         ${tagHTML(p.tags)}${EDIT ? '' : linkRow(p)}${projectFields('built', i)}
         ${tools('built', i, `<button type="button" onclick="shift('built',${i})">→ Building</button>`)}</div></div></div>`;
@@ -655,22 +756,25 @@ function renderWork() {
   const more = !EDIT && S.built.length > limit
     ? `<div class="more-row"><button type="button" class="btn btn-line" onclick="showAllBuilt=!showAllBuilt;renderWork()">${showAllBuilt ? 'Show fewer' : `Show all ${S.built.length} projects`}</button></div>` : '';
   const rows = S.building.map((p, i) => {
-    const vids = EDIT ? [] : videosFor(p);
-    return `<div class="brow"><span class="status"><i></i>In progress</span>
+    const vids = videosFor(p);
+    const src = coverSrc(p, vids);
+    return `<div class="brow${src ? ' has-cover' : ''}">${src ? `<div class="brow-bg">${coverImg(src)}</div>` : ''}<span class="status"><i></i>In progress</span>
       <div>${T('div', `building.${i}.category`, 'cat', 'Category')}${T('h4', `building.${i}.title`, '', 'Project name')}${T('p', `building.${i}.summary`, '', 'What you are building')}
         ${(p.next || EDIT) ? `<div class="next"><b>Next:</b>${T('span', `building.${i}.next`, '', 'Your next step')}</div>` : ''}
         ${tagHTML(p.tags)}${EDIT ? '' : linkRow(p)}${projectFields('building', i)}
         ${tools('building', i, `<button type="button" onclick="shift('building',${i})">✓ Mark as built</button>`)}</div>
-      ${vids.length ? `<div class="thumb">${mediaHTML(vids, p.title)}</div>` : '<div></div>'}</div>`;
+      ${src ? `<div class="thumb">${coverImg(src)}${EDIT ? '' : playBtn(vids, p.title, 'th-play')}</div>` : '<div></div>'}</div>`;
   }).join('');
   $('#work').innerHTML = `
-    <div class="sec-head"><div><div class="label rv"><span class="n">02</span> Work</div>${T('h2', 'work.title', 'rv')}</div>${T('p', 'work.intro', 'rv')}</div>
-    <div class="subhead rv"><h3>Built <span class="count">${S.built.length}</span></h3>
+    <div class="sec-head"><div><div class="label rv"><span class="n">03</span> Work</div>${T('h2', 'work.title', 'rv')}</div>${T('p', 'work.intro', 'rv')}</div>
+    ${!EDIT && !S.built.length && !S.building.length ? `<div class="bz empty-work rv"><div class="core"><span class="pulse"></span>${T('p', 'work.empty')}</div></div>` : ''}
+    ${EDIT ? `<div class="ed-panel edit-only"><span class="mono">Shown while you have no projects:</span>${T('p', 'work.empty', '', 'My first builds are on the way…')}</div>` : ''}
+    ${EDIT || S.built.length ? `<div class="subhead rv"><h3>Built <span class="count">${S.built.length}</span></h3>
       <span class="edit-only mono">Show ${`<select data-k="settings.builtVisible">${[2, 3, 4, 6, 9].map(n => `<option${+S.settings.builtVisible === n ? ' selected' : ''}>${n}</option>`).join('')}</select>`} before "Show all"</span></div>
-    <div class="grid3">${builtCards}</div>${more}
+    <div class="grid3">${builtCards}</div>${more}` : ''}
     <div class="edit-only"><button type="button" class="add" onclick="addItem('built')">+ Add a built project</button></div>
-    <div id="building" class="subhead rv" style="margin-top:56px"><h3>Currently building <span class="count">${S.building.length}</span></h3></div>
-    <div class="bz building rv"><div class="core">${rows || '<div class="brow"><p>Nothing on the bench right now.</p></div>'}</div></div>
+    ${EDIT || S.building.length ? `<div id="building" class="subhead rv" style="margin-top:56px"><h3>Currently building <span class="count">${S.building.length}</span></h3></div>
+    <div class="bz building rv"><div class="core">${rows || '<div class="brow"><p>Nothing on the bench right now.</p></div>'}</div></div>` : ''}
     <div class="edit-only"><button type="button" class="add" onclick="addItem('building')">+ Add something you’re building</button></div>`;
   observe();
 }
@@ -686,7 +790,7 @@ function renderLabs() {
     : `${l.series.length ? `<div class="series">` : `<div class="series edit-only">`}${l.series.map((s, i) => `<div>${T('h4', `labs.series.${i}.title`)}${T('p', `labs.series.${i}.body`)}${tools('labs.series', i)}</div>`).join('')}</div>
        <div class="edit-only"><button type="button" class="add" onclick="addItem('labs.series')">+ Add a series</button></div>`;
   $('#labs').innerHTML = `
-    <div class="labs-head"><div><div class="label"><span class="n">03</span> YouTube</div>${T('h2', 'labs.title')}${about}</div>
+    <div class="labs-head"><div><div class="label"><span class="n">04</span> YouTube</div>${T('h2', 'labs.title')}${about}</div>
       ${yt ? `<a class="btn btn-yt" href="${esc(yt)}" target="_blank" rel="noopener">${ICON.yt} Watch on YouTube</a>` : ''}</div>
     ${grid}
     <div class="ed-panel edit-only">
@@ -700,7 +804,7 @@ function renderLabs() {
 
 function renderSkills() {
   $('#skills').innerHTML = `
-    <div class="sec-head"><div><div class="label rv"><span class="n">04</span> Skills</div><h2 class="rv">Tools I <em>use</em></h2></div></div>
+    <div class="sec-head"><div><div class="label rv"><span class="n">05</span> Skills</div><h2 class="rv">Tools I <em>use</em></h2></div></div>
     <div class="bz skills rv"><div class="core">${S.skills.map((s, i) => `<div class="srow">${T('div', `skills.${i}.group`, 'g', 'Group')}
       <div>${EDIT ? T('div', `skills.${i}.items`, '', 'Comma separated') : `<div class="items">${String(s.items || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>`}${tools('skills', i)}</div></div>`).join('')}</div></div>
     <div class="edit-only"><button type="button" class="add" onclick="addItem('skills')">+ Add a skill group</button></div>`;
@@ -708,7 +812,7 @@ function renderSkills() {
 
 function renderCerts() {
   $('#certifications').innerHTML = `
-    <div class="sec-head"><div><div class="label rv"><span class="n">05</span> Certifications</div><h2 class="rv">Verified <em>learning</em></h2></div></div>
+    <div class="sec-head"><div><div class="label rv"><span class="n">06</span> Certifications</div><h2 class="rv">Verified <em>learning</em></h2></div></div>
     <div class="grid2">${S.certs.map((c, i) => `<div class="bz lift cert rv"><div class="core">
       <div class="logo" onclick="pickLogo(${i})"${EDIT ? ' title="Click to upload a logo"' : ''}>${c.logo ? `<img src="${esc(c.logo)}" alt=""/>` : esc(c.mark || '')}</div>
       <div style="flex:1;min-width:0">${T('h4', `certs.${i}.name`, '', 'Certificate name')}${T('div', `certs.${i}.issuer`, 'iss', 'Issuer')}
@@ -724,7 +828,7 @@ function renderCV() {
     <div class="edit-only"><button type="button" class="add" onclick="addItem('${list}')">+ Add</button></div></div></div>`;
   const cv = safeUrl(S.links.cv);
   $('#cv').innerHTML = `
-    <div class="sec-head"><div><div class="label rv"><span class="n">06</span> CV</div><h2 class="rv">Education &amp; <em>experience</em></h2></div>
+    <div class="sec-head"><div><div class="label rv"><span class="n">07</span> CV</div><h2 class="rv">Education &amp; <em>experience</em></h2></div>
       ${cv ? `<a class="btn btn-ink rv" href="${esc(cv)}" target="_blank" rel="noopener">Download CV ${ICON.arrow}</a>` : ''}</div>
     <div class="cv-grid">${col('education', 'Education')}${col('experience', 'Experience')}</div>`;
 }
@@ -737,7 +841,7 @@ function renderContact() {
   if (S.contact.location || EDIT) rows.push(`<div><span>Based in</span>${T('span', 'contact.location', '', 'City, country')}</div>`);
   $('#contact').innerHTML = `
     <div class="bz contact rv"><div class="core">
-      <div class="left"><div class="label"><span class="n">07</span> Contact</div><div style="height:14px"></div>${T('h2', 'contact.title')}${T('p', 'contact.body')}<div class="clist">${rows.join('')}</div></div>
+      <div class="left"><div class="label"><span class="n">08</span> Contact</div><div style="height:14px"></div>${T('h2', 'contact.title')}${T('p', 'contact.body')}<div class="clist">${rows.join('')}</div></div>
       <form onsubmit="sendMessage(event)" novalidate>
         <input class="field" id="cName" placeholder="Your name" autocomplete="name"/>
         <input class="field" id="cEmail" type="email" placeholder="Your email" autocomplete="email"/>
@@ -778,9 +882,9 @@ async function sendMessage(e) {
 
 /* ---------- edit mode ---------- */
 const BLANK = {
-  facts: { value: '', label: '' }, 'about.focus': { title: '', body: '' },
-  built: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', next: '' },
-  building: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', next: '' },
+  facts: { value: '', label: '' }, 'about.focus': { title: '', body: '' }, 'why.parts': { title: '', body: '' },
+  built: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', thumb: '', next: '' },
+  building: { category: '', title: '', summary: '', tags: '', repo: '', demo: '', video: '', ytTag: '', thumb: '', next: '' },
   'labs.series': { title: '', body: '' }, skills: { group: '', items: '' },
   certs: { name: '', issuer: '', date: '', credId: '', url: '', mark: '', logo: '' },
   education: { title: '', place: '', when: '', body: '' }, experience: { title: '', place: '', when: '', body: '' }
@@ -802,16 +906,18 @@ function shift(from, i) { collect(); snapshot(); const to = from === 'built' ? '
 function undo() { if (!history.length) { toast('Nothing to undo'); return; } S = JSON.parse(history.pop()); render(); toast('Undone'); }
 function setAccent(c) { collect(); S.settings.accent = c; render(); }
 
-function shrinkImage(file, max, cb) {
+function shrinkImage(file, max, cb, jpeg) {
   const fr = new FileReader();
   fr.onload = () => { const img = new Image(); img.onload = () => {
     const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
     c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    cb(c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', .86)); }; img.src = fr.result; };
+    cb(c.toDataURL(file.type === 'image/png' && !jpeg ? 'image/png' : 'image/jpeg', jpeg ? .8 : .86)); }; img.src = fr.result; };
   fr.readAsDataURL(file);
 }
 function pickFile(cb) { const i = $('#filePick'); i.value = ''; i.onchange = () => i.files[0] && cb(i.files[0]); i.click(); }
 function pickPhoto() { if (!EDIT) return; pickFile(f => shrinkImage(f, 900, d => { collect(); snapshot(); S.hero.photo = d; render(); toast('Photo updated'); })); }
+function pickThumb(list, i) { if (!EDIT) return; pickFile(f => shrinkImage(f, 1280, d => { collect(); snapshot(); S[list][i].thumb = d; render(); toast('Thumbnail added'); }, true)); }
+function clearThumb(list, i) { collect(); snapshot(); S[list][i].thumb = ''; render(); }
 function pickLogo(i) { if (!EDIT) return; pickFile(f => shrinkImage(f, 160, d => { collect(); snapshot(); S.certs[i].logo = d; render(); })); }
 
 function enterEdit() { EDIT = true; document.body.classList.add('editing'); render(); toast('Edit mode on. Click any text to change it.'); }
@@ -894,7 +1000,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 4; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 8; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -945,13 +1051,31 @@ function tidyV4() {
   if (A.body === 'I’m a third-year Electrical and Electronic Engineering student at KNUST in Ghana. Alongside my degree I’ve been teaching myself data analysis and machine learning, and I’m most interested in where the two meet: smarter metering, load forecasting, and TinyML on small, affordable hardware for African markets.') A.body = DEFAULT.about.body;
   if (Array.isArray(A.focus) && A.focus.length === 3 && A.focus.map(f => f.title).join('|') === 'Data analysis|Machine learning|Electrical engineering') A.focus = clone(DEFAULT.about.focus);
 }
+/* One-time tidy (Dec 16): clears the sample projects you asked to remove. */
+function tidyV5() {
+  const old = /^(Books to Scrape web scraper|Modulo-14 counter|CoffeeKing market analysis|Hourly electricity load forecasting|Image recognition model)$/i;
+  S.built = (S.built || []).filter(p => !old.test(String(p.title || '').trim()));
+  S.building = (S.building || []).filter(p => !old.test(String(p.title || '').trim()));
+  S.skills.forEach(g => { if (/requests|BeautifulSoup/.test(g.items || '')) g.items = g.items.replace(/,?\s*(requests|BeautifulSoup)(?=,|$)/g, '').replace(/^,\s*/, ''); });
+}
+/* One-time update (Dec 16): puts in the headline and About story you approved, over any older saved wording. */
+function tidyV6() {
+  S.hero.headline = DEFAULT.hero.headline;
+  S.hero.intro = DEFAULT.hero.intro;
+  S.about.title = DEFAULT.about.title;
+  S.about.body = DEFAULT.about.body;
+}
+/* One-time update (Dec 16): puts in the Why I build page you approved, over any older saved wording. */
+function tidyV7() { S.why = clone(DEFAULT.why); }
+/* One-time update (Dec 16): headline becomes the big line, your name moves to the small line above it. */
+function tidyV8() { ['name', 'role', 'headline', 'intro'].forEach(k => { S.hero[k] = DEFAULT.hero[k]; }); }
 async function loadFromCloud() {
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
