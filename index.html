@@ -604,7 +604,9 @@ const DEFAULT = {
   },
   work: { title: 'What I *build*', intro: 'Every project comes with its code and a build video on YouTube, so you can see how it was made.', empty: 'My first builds are on the way, each with its own build video on YouTube.' },
   built: [],
-  building: [],
+  building: [
+    { category: 'Machine learning · Power systems', title: 'Predicting electrical grid stability', summary: "I'm building a model that predicts whether a smart grid stays stable, using 10,000 simulated runs of a four-node grid (one producer, three consumers) from the UCI repository. I've finished the exploratory analysis and engineered features that pair each node's reaction delay with how strongly it responds to price, testing the idea that a node that is slow and aggressive at the same time destabilises the grid. Next I'm comparing a baseline, logistic regression, random forest, XGBoost and a neural network, judged on how well each catches unstable cases, not just accuracy.", tags: 'Python, scikit-learn, Smart grids, Classification', repo: '', demo: '', video: '', ytTag: '', thumb: '', next: '' }
+  ],
   labs: {
     title: 'Obi’s *Labs*',
     body: "Obi's Labs is where I learn in public. I break down the electrical engineering concepts I'm studying, document the projects I'm building, and share what I get wrong along the way.",
@@ -1262,7 +1264,7 @@ async function saveToCloud(then) {
   if (!fbToken) { openLogin(then || (() => saveOnly())); return false; }
   if (Date.now() - fbTokenAt > 50 * 60 * 1000) await refreshToken();
   saving = true; toast('Saving…');
-  const body = clone(S); body._v = 2; body._rev = 18; body._savedAt = new Date().toISOString();
+  const body = clone(S); body._v = 2; body._rev = 19; body._savedAt = new Date().toISOString();
   if (LEGACY) body._legacyBackup = LEGACY;   // your old saved content, kept safe
   const put = () => fetch(DB_URL + '?auth=' + encodeURIComponent(fbToken), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   try {
@@ -1365,6 +1367,7 @@ function certLogo(c) {
 }
 function logoOk(img) { if ((img.naturalWidth || 0) < 24) return logoBad(img); img.parentNode && img.parentNode.classList.add('has-img'); }
 function logoBad(img) { const p = img.parentNode; img.remove(); p && p.classList.remove('has-img'); }
+function tidyV19() { const g = DEFAULT.building[0]; S.building = S.building || []; if (!S.building.some(p => String(p.title || '').trim() === g.title) && !(S.built || []).some(p => String(p.title || '').trim() === g.title)) S.building.unshift(clone(g)); }
 function tidyV18() { S.skills = clone(DEFAULT.skills); }
 function tidyV17() { const o = 'For the second version I got more careful. I measured the diameter of the batteries and used it to work out the length and width of a cuboid box, which I cut from an empty candle box.'; if (typeof S.about.body === 'string' && S.about.body.includes(o)) S.about.body = S.about.body.replace(o, 'Within a few months, I had improved the design. I started taking measurements, using the diameter of the batteries to work out the length and width of a neat cuboid casing, which I cut from an empty candle box. For the first time, my torchlights had regular shapes.'); }
 function tidyV16() { S.links.email = ''; S.links.formKey = DEFAULT.links.formKey; }
@@ -1386,7 +1389,7 @@ async function loadFromCloud() {
     const r = await fetch(DB_URL, { signal: ctl.signal }); clearTimeout(tm);
     if (r.ok) {
       const d = await r.json();
-      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); if (!(d._rev >= 14)) tidyV14(); if (!(d._rev >= 15)) tidyV15(); if (!(d._rev >= 16)) tidyV16(); if (!(d._rev >= 17)) tidyV17(); if (!(d._rev >= 18)) tidyV18(); delete S._rev; }
+      if (d && d._v === 2) { LEGACY = d._legacyBackup || null; delete d._legacyBackup; S = merge(clone(DEFAULT), d); if (!(d._rev >= 3)) tidyV3(); if (!(d._rev >= 4)) tidyV4(); if (!(d._rev >= 5)) tidyV5(); if (!(d._rev >= 6)) tidyV6(); if (!(d._rev >= 7)) tidyV7(); if (!(d._rev >= 8)) tidyV8(); if (!(d._rev >= 9)) tidyV9(); if (!(d._rev >= 10)) tidyV10(); if (!(d._rev >= 11)) tidyV11(); if (!(d._rev >= 12)) tidyV12(); if (!(d._rev >= 13)) tidyV13(); if (!(d._rev >= 14)) tidyV14(); if (!(d._rev >= 15)) tidyV15(); if (!(d._rev >= 16)) tidyV16(); if (!(d._rev >= 17)) tidyV17(); if (!(d._rev >= 18)) tidyV18(); if (!(d._rev >= 19)) tidyV19(); delete S._rev; }
       else if (d && typeof d === 'object') {
         /* Content saved by the old version of the site. Its layout no longer exists, so the new
            defaults are shown, your old photo is reused, and the old data is kept as a backup. */
