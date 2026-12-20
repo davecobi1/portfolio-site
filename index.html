@@ -497,6 +497,13 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
 .rm-btn[aria-expanded=true] svg{transform:rotate(180deg)}
 @media(max-width:640px){.rm{font-size:17.5px}}
 
+/* visitor counter */
+.foot-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.visits{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.04em;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.visits[hidden]{display:none}
+.visits i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.visits b{font-weight:500}
+
 </style>
 </head>
 <body>
@@ -526,7 +533,7 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
   <section class="section" id="contact" data-nav></section>
 </main>
 
-<footer><div class="wrap"><span class="mono" id="footName"></span><span><a href="#hero">Back to top</a></span></div></footer>
+<footer><div class="wrap"><span class="foot-left"><span class="mono" id="footName"></span><span class="mono visits" id="visits" hidden><i aria-hidden="true"></i><b></b></span></span><span><a href="#hero">Back to top</a></span></div></footer>
 
 <div class="modal" id="vmodal" onclick="if(event.target===this)closeVideos()">
   <div class="box bz"><div class="core">
@@ -1406,6 +1413,23 @@ async function loadFromCloud() {
 
 render();
 loadFromCloud();
+
+// visitor counter (GoatCounter public count; hides itself if it can't load)
+(function () {
+  const el = document.getElementById('visits'); if (!el || !window.fetch) return;
+  const ctl = window.AbortController ? new AbortController() : null;
+  const t = setTimeout(() => ctl && ctl.abort(), 6000);
+  fetch('https://davecobi.goatcounter.com/counter/TOTAL.json', ctl ? { signal: ctl.signal } : {})
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      clearTimeout(t);
+      const n = d ? parseInt(String(d.count || '').replace(/[^0-9]/g, ''), 10) : NaN;
+      if (!(n > 0)) return;
+      el.querySelector('b').textContent = n.toLocaleString('en-US') + (n === 1 ? ' visitor' : ' visitors');
+      el.hidden = false;
+    })
+    .catch(() => clearTimeout(t));
+})();
 
 </script>
 <script data-goatcounter="https://davecobi.goatcounter.com/count"
