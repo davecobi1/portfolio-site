@@ -36,6 +36,7 @@ jobs:
       - name: Put the web app inside an Android project
         working-directory: launchpad-app
         run: |
+          trap 'echo "::error title=Failed command::line $LINENO: $BASH_COMMAND"' ERR
           npm install --no-audit --no-fund
           rm -rf www android && mkdir www
           cp ../launchpad/index.html ../launchpad/*.png www/
@@ -56,6 +57,7 @@ jobs:
           KS_PASS: ${{ secrets.LAUNCHPAD_KEYSTORE_PASS }}
           KS_ALIAS: ${{ secrets.LAUNCHPAD_KEY_ALIAS }}
         run: |
+          trap 'echo "::error title=Failed command::line $LINENO: $BASH_COMMAND"' ERR
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=launchpad-app/android/app/build/outputs/apk/release/app-release-unsigned.apk
           if [ -n "$KS_B64" ]; then
@@ -76,9 +78,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete launchpad-android --yes --cleanup-tag || true
-          gh release create launchpad-android Launchpad.apk \
-            --target "$GITHUB_SHA" \
-            --title "Launchpad for Android" \
-            --notes "Build ${{ github.run_number }}." \
-            --latest=false
+          trap 'echo "::error title=Failed command::line $LINENO: $BASH_COMMAND"' ERR
+          NOTES="Build ${{ github.run_number }}, from commit ${GITHUB_SHA::7}."
+          if gh release view launchpad-android >/dev/null 2>&1; then
+            # Replace the file on the existing release, so the download link never disappears.
+            gh release upload launchpad-android Launchpad.apk --clobber
+            gh release edit launchpad-android --notes "$NOTES"
+          else
+            gh release create launchpad-android Launchpad.apk --target "$GITHUB_SHA" \
+              --title "Launchpad for Android" --notes "$NOTES" --latest=false
+          fi
