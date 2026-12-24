@@ -1,0 +1,12 @@
+{
+  "appId": "com.davecobi.launchpad",
+  "appName": "Launchpad",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "launchpad.netlify.app"
+  },
+  "android": {
+    "backgroundColor": "#0b0c0f"
+  }
+}

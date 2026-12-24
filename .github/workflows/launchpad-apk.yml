@@ -1,0 +1,84 @@
+# Builds the Launchpad Android app (APK) and puts it on a release page for download.
+# Runs on every push to the launchpad branch that changes the app, or by hand from the Actions tab.
+name: Launchpad Android app
+
+on:
+  push:
+    branches: [launchpad]
+    paths:
+      - 'launchpad/**'
+      - 'launchpad-app/**'
+      - '.github/workflows/launchpad-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launchpad-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Put the web app inside an Android project
+        working-directory: launchpad-app
+        run: |
+          npm install --no-audit --no-fund
+          rm -rf www android && mkdir www
+          cp ../launchpad/index.html ../launchpad/*.png www/
+          npx cap add android
+          cp -r res/. android/app/src/main/res/
+          sed -i 's/#FFFFFF/#0B0C0F/I' android/app/src/main/res/values/ic_launcher_background.xml || true
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]+\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+          npx cap sync android
+
+      - name: Build the APK
+        working-directory: launchpad-app/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Sign the APK
+        env:
+          KS_B64: ${{ secrets.LAUNCHPAD_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.LAUNCHPAD_KEYSTORE_PASS }}
+          KS_ALIAS: ${{ secrets.LAUNCHPAD_KEY_ALIAS }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          IN=launchpad-app/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > ks.jks
+          else
+            # No signing key saved in the repository's secrets, so make a one-off key for this build.
+            # A phone then has to remove the old app before it installs this one.
+            KS_PASS=$(openssl rand -hex 16); KS_ALIAS=launchpad
+            keytool -genkeypair -keystore ks.jks -storepass "$KS_PASS" -keypass "$KS_PASS" -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Launchpad" >/dev/null 2>&1
+            echo "::warning::Signed with a one-off key. Add the LAUNCHPAD_KEYSTORE_B64, LAUNCHPAD_KEYSTORE_PASS and LAUNCHPAD_KEY_ALIAS secrets so updates install over the old app."
+          fi
+          "$BT/zipalign" -p -f 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks ks.jks --ks-pass "pass:$KS_PASS" --ks-key-alias "$KS_ALIAS" --out Launchpad.apk aligned.apk
+          "$BT/apksigner" verify Launchpad.apk
+          rm -f ks.jks aligned.apk
+
+      - name: Publish the download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete launchpad-android --yes --cleanup-tag || true
+          gh release create launchpad-android Launchpad.apk \
+            --target "$GITHUB_SHA" \
+            --title "Launchpad for Android" \
+            --notes "Build ${{ github.run_number }}." \
+            --latest=false

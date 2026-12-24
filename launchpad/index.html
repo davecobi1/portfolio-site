@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <script>window.LP_FB={"apiKey": "AIzaSyBpL0PJRvl5N28NAcYLTrcGAS9MQbLBL24", "databaseURL": "https://obixlabs2026-default-rtdb.europe-west1.firebasedatabase.app"}</script>
 <title>Launchpad</title>
 <meta name="claude:search" content="A private career command centre that plans and tracks a student's path to steady remote income. It has a quarter-by-quarter roadmap with a rate calculator, a job and client pipeline with a funnel, an income tracker with a monthly chart and forecast, a daily top-three list with a focus timer and streaks, a weekly review with an AI coach, a proof bank for testimonials, daily coding practice with timed skill tests, and playbooks on getting paid and winning first clients. Graphite interface with gold accents, like a personal OKR app or a freelancer CRM.">
@@ -225,7 +230,7 @@ main.wrap{padding-bottom:104px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<style>#fb-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#fb-gate[hidden]{display:none}body.fb-locked>*:not(#fb-gate):not(script){visibility:hidden}#fb-gate form{width:min(100%,380px);display:grid;gap:12px}#fb-gate input{min-height:44px}#fb-warn{position:sticky;top:0;z-index:50;background:#4a2a1a;color:#ffe3c2;padding:12px 16px;font-size:14px}#fb-warn[hidden]{display:none}</style>
+<style>#fb-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#fb-gate[hidden]{display:none}body.fb-locked>*:not(#fb-gate):not(script){visibility:hidden}#fb-gate form{width:min(100%,380px);display:grid;gap:12px}#fb-gate input{min-height:44px}#fb-warn{position:sticky;top:0;z-index:50;background:#4a2a1a;color:#ffe3c2;padding:12px 16px;font-size:14px}#fb-warn[hidden]{display:none}#pwa-btn[hidden]{display:none}</style>
 </head>
 <body class="fb-locked">
 <div id="fb-gate" role="dialog" aria-modal="true" aria-labelledby="fb-h"><form id="fb-form" autocomplete="on">
@@ -242,7 +247,7 @@ main.wrap{padding-bottom:104px}
 <header class="top">
     <div class="mark"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 21 L10 13 L15 17 L23 5" fill="none" stroke="#e9b949" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="5" r="2.6" fill="#e9b949"/></svg>Launchpad</div>
     <span class="chip" id="countdown">Jan 2028</span>
-    <div class="sync"><span class="dot" id="syncdot" role="img" aria-label="Sync status"></span><span id="synctxt">Loading your data</span></div>
+    <button class="btn sm" id="pwa-btn" type="button" hidden>Install app</button><div class="sync"><span class="dot" id="syncdot" role="img" aria-label="Sync status"></span><span id="synctxt">Loading your data</span></div>
     <button class="iconbtn" id="help-btn" aria-label="How Launchpad works" aria-haspopup="dialog"><svg class="hi-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1"/></svg><span class="bt">Help</span></button><button class="iconbtn" id="news-btn" aria-label="What's new"><svg class="hi-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="bt">What's new</span></button>
     <button class="iconbtn" id="cfg-btn" aria-label="Settings"><svg class="hi-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="bt">Settings</span></button>
   </header>
@@ -2987,5 +2992,6 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.clau
 setInterval(()=>{if(tab==='today'&&!typing()){const ul=$('#t-top3');if(ul.dataset.day!==dkey())render()}},60000);
 }
 </script>
+<script>(()=>{if(window.Capacitor||!('serviceWorker' in navigator)||location.protocol!=='https:')return;addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));let ev=null;const b=()=>document.getElementById('pwa-btn');addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(b())b().hidden=false});addEventListener('appinstalled',()=>{ev=null;if(b())b().hidden=true});document.addEventListener('click',async e=>{if(e.target.id!=='pwa-btn'||!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;b().hidden=true})})()</script>
 </body>
 </html>

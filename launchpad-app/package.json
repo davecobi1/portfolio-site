@@ -1,0 +1,11 @@
+{
+  "name": "launchpad-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android wrapper for Launchpad. GitHub Actions builds the APK; see .github/workflows/launchpad-apk.yml.",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}
