@@ -2,6 +2,8 @@
 # The portfolio site builds from the repository root and does not read this file.
 [build]
   publish = "."
+  # Go live only when the commit message contains [deploy]; see ignore-build.sh.
+  ignore = "bash ignore-build.sh"
 
 [[headers]]
   for = "/*"
