@@ -228,6 +228,47 @@ a{text-underline-offset:3px}
 main.wrap{padding-bottom:104px}
 @media(max-width:600px){.card{padding:18px}.fab-t{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- Round 63: fewer words, a calmer layout ---- */
+.mark{flex:none}.mark svg{flex:none}
+nav.tabs .ts{display:none}.more-b,.more-s{display:none}
+.clip{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative;padding-right:22px}
+.clip::after{content:"";position:absolute;right:2px;top:.55em;width:7px;height:7px;border-right:1.6px solid var(--soft);border-bottom:1.6px solid var(--soft);transform:rotate(45deg)}
+.clip.open{display:block;-webkit-line-clamp:unset;padding-right:0}.clip.open::after{display:none}
+.why{display:none}label:hover .why,li:focus-within .why{display:inline}
+.w1m{display:inline-flex;gap:6px;margin-left:8px;vertical-align:1px}.w1m .chip{font-size:11.5px;padding:1px 8px}
+@media(max-width:760px){
+  body{font-size:15px}
+  h1{font-size:34px}h2{font-size:28px}
+  .greet h1,.greet h2{font-size:34px}
+  header.top{padding:12px 0 6px;gap:8px}
+  .sync #synctxt{display:none}
+  header.top .bt{display:none}
+  header.top .iconbtn{min-width:40px;min-height:40px;padding:0}
+  nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:40;border-top:1px solid var(--line);border-bottom:0;background:rgba(11,12,15,.9);padding-bottom:env(safe-area-inset-bottom,0px)}
+  nav.tabs .wrap{display:flex;gap:0;padding:0 6px;max-width:none;overflow:visible}
+  nav.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px 7px;min-height:60px;font-size:11.5px;font-weight:500;letter-spacing:.01em;border-bottom:0;color:var(--soft)}
+  nav.tabs button .ti{margin:0;width:22px;height:22px}
+  nav.tabs button[aria-current=page],nav.tabs .more-b.on{color:var(--ink);border-bottom:0}
+  nav.tabs button[aria-current=page] .ti,nav.tabs .more-b.on .ti{stroke:var(--rose)}
+  nav.tabs button[aria-current=page]::before,nav.tabs .more-b.on::before{content:"";position:absolute;top:0;width:28px;height:2px;border-radius:2px;background:var(--rose)}
+  nav.tabs button{position:relative}
+  nav.tabs .tl{display:none}nav.tabs .ts{display:inline}
+  nav.tabs .nx{display:none}
+  .more-b{display:flex}
+  .more-s:not([hidden]){display:grid;position:absolute;right:10px;bottom:calc(100% + 8px);width:min(300px,calc(100vw - 20px));gap:4px;padding:8px;background:#15181d;border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 60px -16px rgba(0,0,0,.9)}
+  .more-s button{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:10px;padding:10px;color:var(--ink);min-height:52px}
+  .more-s button:hover{background:#1d2128}
+  .more-s .ti{grid-row:1/3;width:22px;height:22px;margin:0}
+  .more-s b{font-weight:600}.more-s small{color:var(--soft);font-size:12.5px}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom,0px));height:48px}
+  main.wrap{padding-bottom:150px}
+  main{padding-top:12px}
+  .card{padding:16px;border-radius:14px}
+  .kpis{gap:8px}.kpi{padding:12px 14px}
+  .kpi b{font-size:22px}
+  .lbl{font-size:11px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>#fb-gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#fb-gate[hidden]{display:none}body.fb-locked>*:not(#fb-gate):not(script){visibility:hidden}#fb-gate form{width:min(100%,380px);display:grid;gap:12px}#fb-gate input{min-height:44px}#fb-warn{position:sticky;top:0;z-index:50;background:#4a2a1a;color:#ffe3c2;padding:12px 16px;font-size:14px}#fb-warn[hidden]{display:none}#pwa-btn[hidden]{display:none}</style>
@@ -255,11 +296,17 @@ main.wrap{padding-bottom:104px}
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
   <button data-tab="today"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Today</span></button>
   <button data-tab="plan"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>Plan</span></button>
-  <button data-tab="pipeline"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></button>
-  <button data-tab="income"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span>Income</span></button>
-  <button data-tab="skills"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.6 13.4 7 21l5-3 5 3-1.6-7.6"/></svg><span>Proof</span></button>
-  <button data-tab="playbooks"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Guides</span></button>
-  <button data-tab="review"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span>Review</span></button>
+  <button data-tab="pipeline"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span class="tl">Pipeline</span><span class="ts">Leads</span></button>
+  <button data-tab="income"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span class="tl">Income</span><span class="ts">Money</span></button>
+  <button data-tab="skills" class="nx"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.6 13.4 7 21l5-3 5 3-1.6-7.6"/></svg><span>Proof</span></button>
+  <button data-tab="playbooks" class="nx"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Guides</span></button>
+  <button data-tab="review" class="nx"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span>Review</span></button>
+  <button type="button" class="more-b" id="more-b" aria-haspopup="true" aria-expanded="false" aria-controls="more-s"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
+</div>
+<div class="more-s" id="more-s" hidden role="menu" aria-label="More sections">
+  <button type="button" role="menuitem" data-mtab="skills"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.6 13.4 7 21l5-3 5 3-1.6-7.6"/></svg><b>Proof</b><small>Projects, skills, practice</small></button>
+  <button type="button" role="menuitem" data-mtab="playbooks"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><b>Guides</b><small>How-tos and templates</small></button>
+  <button type="button" role="menuitem" data-mtab="review"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><b>Review</b><small>Weekly check and coach</small></button>
 </div></nav>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -1502,6 +1549,7 @@ const LEARN={'Excel':['Practise on your own project data: filters, pivot tables 
 const PSTAT={idea:'Not started',building:'Building',shipped:'Shipped'};
 const STAGES=[['lead','Found'],['applied','Applied'],['talking','Talking'],['trial','Trial or interview'],['won','Won'],['lost','Lost']];
 const NEWS=[
+['Round 63','Fewer words, a cleaner phone. On a phone the tabs move to a bar at the bottom with four short labels, Today, Plan, Leads and Money, and a More button that opens Proof, Guides and Review. Long explanations now show one line with a small arrow: tap to read the rest, tap again to fold it. First-week tasks show the task itself, with hours as a small tag and the detail tucked behind it. The Log button sits just above the bar.'],
 ['Round 61','The road after January 2028, and savings goals. Plan and Income now show your whole plan as steps: about $100 a month to March 2027, up to $400 a month by January 2028, then a step up every month to $1,500 by December 2028, each step a little bigger than the last. You can change the end date or the amount in Plan. Income has savings goals: start with your passport, put in what it costs in cedis or dollars, and add what you set aside. Each goal shows how far along it is and when it will be ready at your monthly amount.'],
 ['Round 60','A new look. Graphite and gold in place of purple and pink, with Geist for the interface and figures and Instrument Serif for headlines. Numbers line up in columns, cards have a fine edge and depth, the tab bar blurs what scrolls under it, and fields light up gold when you type. The round + button is now a Log button at the bottom left, so a host badge in the bottom-right corner can no longer cover it, and messages show at the top of the screen. The private Netlify copy with its own sign-in is ready too.'],
 ['Round 59','Coding practice, in Proof. One set 30-minute exercise each weekday and a 90-minute project session on each weekend day, starting with Git from the terminal and then SQL from the beginning. Every SQL exercise runs on a small practice database and has an answer to check. Eight skill gaps each have a timed test with no notes and no AI: pass it and you skip that unit, and it comes back after 30 days. Weekend sessions build your grid stability repository, an orders database, the theft detector and a dashboard. Practice pauses in exams, minutes count toward your streak, and you can change the times. Also fixed: a focus session that ended while Launchpad was closed could stop the page from loading once.'],
@@ -1705,7 +1753,7 @@ const leads=()=>ofKind('lead');
 let tab='today',deferred=false;
 const typing=()=>{const a=document.activeElement;return a&&a.closest('main,dialog')&&(a.matches('textarea')||a.matches('input')&&!/checkbox|radio|button|submit/.test(a.type))};
 function goalMove(){const c=get('cfg');if(!c||c.g400)return;const n={...c,g400:1};if(+c.hours===10)n.hours=6;if(+c.hoursBreak===20)n.hoursBreak=15;if(Array.isArray(c.rc)&&+c.rc[2]===1500)n.rc=[6,c.rc[1],400];put('cfg',n)}
-function render(){goalMove();
+function render(){goalMove();setTimeout(()=>clipMark($('#v-'+tab)),0);
   if(typing()){deferred=true;return}
   deferred=false;
   const left=Math.max(0,Math.ceil((DEADLINE-new Date())/864e5));
@@ -1718,12 +1766,21 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(deferred)render()},0
 function show(t,scroll){
   if(!document.getElementById('v-'+t))t='today';
   tab=t;$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+t));
-  $$('#tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $$('#tabs button[data-tab]').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  {const mb=$('#more-b');if(mb){mb.classList.toggle('on',['skills','playbooks','review'].includes(t));moreSheet(false)}}
   if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
   render();if(scroll)window.scrollTo({top:0});
   window.claude?.hot?.snapshot?.(()=>({tab}));
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)show(b.dataset.tab,true)});
+function moreSheet(on){const m=$('#more-s'),b=$('#more-b');if(!m||!b)return;m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
+$('#more-b')?.addEventListener('click',e=>{e.stopPropagation();moreSheet($('#more-s').hidden)});
+$('#more-s')?.addEventListener('click',e=>{const b=e.target.closest('[data-mtab]');if(b)show(b.dataset.mtab,true)});
+document.addEventListener('click',e=>{if(!e.target.closest('#more-s,#more-b'))moreSheet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')moreSheet(false)});
+/* long explanations show one line until tapped */
+document.addEventListener('click',e=>{const p=e.target.closest('.clip');if(p&&!e.target.closest('a,button,input,select,textarea,label'))p.classList.toggle('open')});
+function clipMark(root){(root||document).querySelectorAll('.view > p.small:not([id]), .card > p.small:not([id]), .card > div > p.small:not([id]), .view > p.mute:not([id])').forEach(p=>{if(!p.classList.contains('clip')&&(p.textContent||'').length>90)p.classList.add('clip')})}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go,true)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==tab&&document.getElementById('v-'+h))show(h)});
 
@@ -2158,7 +2215,7 @@ function rWeek1(){const el=$('#t-week1');if(!el)return;const k=dkey(),C=cfg();
   const D=w1Days(),done=w1Done(),all=D.flatMap(([,T])=>T),hrs=all.reduce((s,t)=>s+t[2],0),dn=all.filter(t=>done[t[0]]).length;
   const st=budgetStage(),bud=Math.round(D.reduce((a,[d])=>a+budgetFor(weekType(d),st).total/7,0));
   const today=D.find(([d])=>d===k),late=D.filter(([d])=>d<k).flatMap(([,T])=>T).filter(t=>!done[t[0]]);
-  const row=t=>`<li><label class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px;flex:1"><input type="checkbox" data-w1="${t[0]}" ${done[t[0]]?'checked':''} style="margin-top:3px"><span${done[t[0]]?' class="soft" style="text-decoration:line-through"':''}>${esc(t[1])}<span class="soft small"> · ${fmtH(t[2])}${t[3]==='school'?' · school':''}</span></span></label>${t[4]?`<button class="btn sm ghost" type="button" data-w1go="${t[4]}">Open</button>`:''}</li>`;
+  const row=t=>`<li><label class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px;flex:1"><input type="checkbox" data-w1="${t[0]}" ${done[t[0]]?'checked':''} style="margin-top:3px"><span${done[t[0]]?' class="soft" style="text-decoration:line-through"':''}>${(()=>{const m=/^(.+?[.!?])\s+(.+)$/.exec(t[1]);return m?`${esc(m[1])}<span class="why soft small"> ${esc(m[2])}</span>`:esc(t[1])})()}<span class="w1m"><span class="chip">${fmtH(t[2])}</span>${t[3]==='school'?'<span class="chip">school</span>':''}</span></span></label>${t[4]?`<button class="btn sm ghost" type="button" data-w1go="${t[4]}">Open</button>`:''}</li>`;
   const dayName=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
   let body;
   if(k<W1_START)body=`<p class="small">Your first week starts on Thursday 24 December.</p>`;
