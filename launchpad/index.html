@@ -393,6 +393,19 @@ main.wrap{padding-bottom:104px}
     </ul>
     </details>
   </div>
+  <div class="card" id="road" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h3>The road to $1,500, in steps</h3><span class="chip rose">After graduation</span></div>
+    <p class="mute small" id="p-road-t"></p>
+    <div id="p-road" style="margin-top:10px"></div>
+    <form id="road-form" class="row" style="margin-top:12px;align-items:flex-end">
+      <label class="f" style="flex:1 1 160px">Reach it by<input type="month" id="road-end" min="2028-02" max="2032-12"></label>
+      <label class="f" style="flex:1 1 160px">A month, in dollars<input type="number" id="road-target" min="500" step="50" inputmode="numeric"></label>
+      <button class="btn" type="submit">Update the road</button>
+    </form>
+    <details style="margin-top:10px"><summary class="soft small" style="cursor:pointer;min-height:40px">Every step, month by month</summary>
+      <div class="scroll" style="display:block"><table class="stack"><thead><tr><th>Month</th><th>Step</th><th>Up by</th></tr></thead><tbody id="road-rows"></tbody></table></div>
+    </details>
+  </div>
   <div class="card" id="ladder" style="margin-top:16px">
     <div class="row" style="justify-content:space-between"><h3>Rate ladder to about $35 an hour</h3><span class="chip rose" id="rl-now"></span></div>
     <p class="mute small" style="max-width:70ch">Your hourly rate is what closes the gap. Each rung names the work, the proof you need before you charge that rate, and when the plan gets you there. A rung ticks itself as you ship projects in Proof and add reviews to your proof bank.</p>
@@ -480,9 +493,29 @@ main.wrap{padding-bottom:104px}
     <p class="mute small" id="i-fc" style="margin-top:12px"></p>
   </div>
   <div class="card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h3>Your road, in steps</h3><span class="small soft"><i class="sw" style="background:var(--rose)"></i>Earned <i class="sw" style="background:var(--dusk);margin-left:10px"></i>Plan</span></div>
+    <p class="soft small" id="i-road-t"></p>
+    <div id="i-road" style="margin-top:8px"></div>
+    <p class="soft small" style="margin-top:8px">$400 a month by January 2028, then step by step to $1,500. Change the end date or amount in Plan.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
     <h3>Where it comes from, this month against the plan</h3>
     <p class="soft small">The plan's January 2028 mix is the target. Relying on one source is a risk: a platform change or one lost client can take it all.</p>
     <div class="mix" id="i-mix"></div>
+  </div>
+  <div class="card" id="sg-card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between"><h3>Savings goals</h3><span class="chip ok" id="sg-sum"></span></div>
+    <p class="soft small">Things to pay for from what you earn, starting with your passport. Put in what each one really costs: I don't guess prices. A cedi goal stays in cedis, so the exchange rate can't move it.</p>
+    <ul class="sg-list" id="sg-list" style="list-style:none;padding:0;margin:12px 0 0;display:grid;gap:14px"></ul>
+    <p class="soft small" id="sg-note" style="margin-top:10px"></p>
+    <form id="sg-form" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:14px;align-items:end">
+      <label class="f">Goal<input type="text" id="sg-name" maxlength="60" placeholder="Passport"></label>
+      <label class="f">It costs<input type="number" id="sg-amt" min="1" step="1" inputmode="decimal"></label>
+      <label class="f">In<select id="sg-cur"><option value="GHS">Cedis</option><option value="USD">Dollars</option></select></label>
+      <label class="f">Put aside a month (optional)<input type="number" id="sg-mo" min="0" step="1" inputmode="decimal"></label>
+      <label class="f">Want it by (optional)<input type="month" id="sg-by"></label>
+      <button class="btn pri" type="submit">Add goal</button>
+    </form>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <form class="card" id="i-form">
@@ -1464,6 +1497,7 @@ const LEARN={'Excel':['Practise on your own project data: filters, pivot tables 
 const PSTAT={idea:'Not started',building:'Building',shipped:'Shipped'};
 const STAGES=[['lead','Found'],['applied','Applied'],['talking','Talking'],['trial','Trial or interview'],['won','Won'],['lost','Lost']];
 const NEWS=[
+['Round 61','The road after January 2028, and savings goals. Plan and Income now show your whole plan as steps: about $100 a month to March 2027, up to $400 a month by January 2028, then a step up every month to $1,500 by December 2028, each step a little bigger than the last. You can change the end date or the amount in Plan. Income has savings goals: start with your passport, put in what it costs in cedis or dollars, and add what you set aside. Each goal shows how far along it is and when it will be ready at your monthly amount.'],
 ['Round 60','A new look. Graphite and gold in place of purple and pink, with Geist for the interface and figures and Instrument Serif for headlines. Numbers line up in columns, cards have a fine edge and depth, the tab bar blurs what scrolls under it, and fields light up gold when you type. The round + button is now a Log button at the bottom left, so a host badge in the bottom-right corner can no longer cover it, and messages show at the top of the screen. The private Netlify copy with its own sign-in is ready too.'],
 ['Round 59','Coding practice, in Proof. One set 30-minute exercise each weekday and a 90-minute project session on each weekend day, starting with Git from the terminal and then SQL from the beginning. Every SQL exercise runs on a small practice database and has an answer to check. Eight skill gaps each have a timed test with no notes and no AI: pass it and you skip that unit, and it comes back after 30 days. Weekend sessions build your grid stability repository, an orders database, the theft detector and a dashboard. Practice pauses in exams, minutes count toward your streak, and you can change the times. Also fixed: a focus session that ended while Launchpad was closed could stop the page from loading once.'],
 ['Round 58','A new goal: $400 a month by January 2028, with $1,500 kept as the stretch. Term weeks now plan for about 6 hours, the number you gave, and breaks for about 15; if you had the old 10 and 20 saved, they move to 6 and 15 once. The plan line follows the low-estimate path: about $100 a month to March, $260 to June, $780 in the long vacation, then about $390 a month to January 2028. Stage targets, milestones, the income mix, the chart, the forecast, the rate calculator and Claude\'s coaching all use the $400 goal. Dollars come first, and once your cedi rate is in Settings the goal also shows in cedis.'],
@@ -1671,7 +1705,7 @@ function render(){goalMove();
   deferred=false;
   const left=Math.max(0,Math.ceil((DEADLINE-new Date())/864e5));
   $('#countdown').textContent=left+(innerWidth<480?' days left':' days to Jan 2028');
-  ({today:()=>{rWeek1();rToday();$('#t-greet').innerHTML=greetLine();rTodayLessons();CPX&&CPX.today()},plan:()=>{rPlan();rBudgetPlan();rEnergy();$('#rl-eff').innerHTML=effRate().n?effAdvice():''},pipeline:rPipe,income:()=>{rIncome();rMoney()},skills:()=>{CPX&&CPX.card();rSkills();rMkt();rLearn();rAud()},playbooks:()=>{tutFx();rCV();rCL();$('#pb-eff').innerHTML=effRate().n?effAdvice():''},review:()=>{rReview();rSR()}})[tab]();
+  ({today:()=>{rWeek1();rToday();$('#t-greet').innerHTML=greetLine();rTodayLessons();CPX&&CPX.today()},plan:()=>{rPlan();rRoad();rBudgetPlan();rEnergy();$('#rl-eff').innerHTML=effRate().n?effAdvice():''},pipeline:rPipe,income:()=>{rIncome();rRoad();rGoals();rMoney()},skills:()=>{CPX&&CPX.card();rSkills();rMkt();rLearn();rAud()},playbooks:()=>{tutFx();rCV();rCL();$('#pb-eff').innerHTML=effRate().n?effAdvice():''},review:()=>{rReview();rSR()}})[tab]();
   meWalk($('#v-'+tab));meWalk($('header'));
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(deferred)render()},0));
@@ -1714,7 +1748,7 @@ const ro=new ResizeObserver(()=>{if(tab==='today')drawTraj()});ro.observe($('#tr
 function rToday(){
   const k=dkey(),d=day(k),inc=incomeByMonth(),mk=k.slice(0,7);
   $('#h-month').textContent=money(inc[mk]||0);
-  const pi=MONTHS.indexOf(mk);$('#h-sub').textContent=pi>=0&&PLANM[pi]?`plan for ${MON[+mk.slice(5)-1]} is ${money(PLANM[pi])} · goal ${money(TARGET)} a month by Jan 2028${inCedis(TARGET)} · stretch ${money(STRETCH)}`:`goal: ${money(TARGET)} a month by January 2028${inCedis(TARGET)} · stretch ${money(STRETCH)}`;
+  const pi=MONTHS.indexOf(mk),pv=planFor(mk);$('#h-sub').textContent=pv?`plan for ${MON[+mk.slice(5)-1]} is ${money(pv)} · goal ${money(TARGET)} a month by Jan 2028${inCedis(TARGET)} · stretch ${money(STRETCH)}`:`goal: ${money(TARGET)} a month by January 2028${inCedis(TARGET)} · stretch ${money(STRETCH)}`;
   drawTraj();
   const wk=monday();let wmins=0;for(let i=0;i<7;i++){wmins+=(get('d-'+dkey(addDays(wk,i)))?.mins||0)}
   const active=leads().filter(l=>!['won','lost'].includes(l.stage)).length;
@@ -1881,7 +1915,7 @@ function rIncome(){
   const inc=incomeByMonth(),mk=dkey().slice(0,7),E=ofKind('inc').sort((a,b)=>a.date<b.date?1:-1);
   const total=E.reduce((s,i)=>s+(+i.amt||0),0),best=Math.max(0,...Object.values(inc));
   const pi=MONTHS.indexOf(mk);
-  $('#i-kpis').innerHTML=[['This month',money(inc[mk]||0)],['Plan this month',pi>=0?money(PLANM[pi]):'–'],['From won clients',money(leads().filter(l=>l.stage==='won'&&l.per==='month').reduce((a,l)=>a+(+l.val||0),0))+'/mo'],['Best month',money(best)],['All time',money(total)],['To goal',money(Math.max(0,TARGET-(inc[mk]||0)))+'/mo']].map(([a,b])=>`<div class="kpi"><span class="soft small">${a}</span><b>${esc(b)}</b></div>`).join('');
+  $('#i-kpis').innerHTML=[['This month',money(inc[mk]||0)],['Plan this month',planFor(mk)?money(planFor(mk)):'–'],['From won clients',money(leads().filter(l=>l.stage==='won'&&l.per==='month').reduce((a,l)=>a+(+l.val||0),0))+'/mo'],['Best month',money(best)],['All time',money(total)],['To goal',money(Math.max(0,TARGET-(inc[mk]||0)))+'/mo']].map(([a,b])=>`<div class="kpi"><span class="soft small">${a}</span><b>${esc(b)}</b></div>`).join('');
   const max=Math.max(100,best*1.25,pi>=0?PLANM[pi]*1.25:0);
   $('#i-bars').innerHTML=MONTHS.map((m,i)=>{const v=inc[m]||0;return `<div class="b" title="${MON[+m.slice(5)-1]} ${m.slice(0,4)}: ${money(v)}">${v?`<em>${money(v)}</em>`:''}<i style="height:${v/max*100}%"></i><span class="tg"></span><small>${MON[+m.slice(5)-1].slice(0,3)}</small></div>`}).join('');
   $$('#i-bars .tg').forEach((t,i)=>{const h=t.parentElement.clientHeight-22;t.style.bottom=(22+h*PLANM[i]/max)+'px';t.style.display=PLANM[i]&&PLANM[i]<=max?'':'none'});
@@ -1945,7 +1979,7 @@ async function doBackup(){const data=Object.fromEntries(Object.entries(items).fi
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-addlead]');if(!b)return;const n=b.dataset.addlead;if(leads().some(l=>l.name.toLowerCase()===n.toLowerCase())){toast(n+' is already in your pipeline.');return}put('l-'+uid(),{k:'lead',name:n,type:'job',stage:'lead',src:'Careers page',val:0,per:'month',next:dkey(addDays(new Date(),7)),url:'',notes:'Watch for internships and junior data roles. Pitch with a finished energy project.',created:dkey(),applied:''},true);toast(n+' added to Pipeline, with a check-in in a week.')});
 const isDate=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x),str=(x,n)=>typeof x==='string'?x.slice(0,n):'',num=x=>typeof x==='number'&&isFinite(x)&&x>=0;
-const CHECK={inc:v=>num(v.amt)&&v.amt<1e6&&isDate(v.date),lead:v=>typeof v.name==='string'&&STAGES.some(s=>s[0]===v.stage),day:v=>isDate(v.date)&&Array.isArray(v.top),rev:v=>isDate(v.week),proof:v=>typeof v.q==='string'&&isDate(v.date),plan:v=>!v.done||typeof v.done==='object',proj:v=>!v.s||typeof v.s==='object',skills:v=>!v.lv||typeof v.lv==='object',cfg:v=>true,code:v=>['done','test','log'].every(f=>!v[f]||typeof v[f]==='object'),aud:v=>/^\d{4}-\d{2}$/.test(v.month),study:v=>isDate(v.date)&&typeof v.skill==='string'&&num(v.min)&&v.min<=600,stu:v=>typeof v.name==='string'&&v.name.length<=80,les:v=>isDate(v.date)&&typeof v.stu==='string'&&['planned','done','noshow','cancelled'].includes(v.status),fp:v=>typeof v.name==='string'&&v.name.length<=80&&(!v.ms||Array.isArray(v.ms))&&(!v.cr||Array.isArray(v.cr)),ft:v=>isDate(v.date)&&typeof v.fp==='string'&&num(v.min)&&v.min<=720,mkt:v=>/^\d{4}-\d{2}$/.test(v.m)&&!!v.c&&typeof v.c==='object'};
+const CHECK={goal:v=>typeof v.name==='string'&&num(v.amt)&&(!v.saved||num(v.saved)),inc:v=>num(v.amt)&&v.amt<1e6&&isDate(v.date),lead:v=>typeof v.name==='string'&&STAGES.some(s=>s[0]===v.stage),day:v=>isDate(v.date)&&Array.isArray(v.top),rev:v=>isDate(v.week),proof:v=>typeof v.q==='string'&&isDate(v.date),plan:v=>!v.done||typeof v.done==='object',proj:v=>!v.s||typeof v.s==='object',skills:v=>!v.lv||typeof v.lv==='object',cfg:v=>true,code:v=>['done','test','log'].every(f=>!v[f]||typeof v[f]==='object'),aud:v=>/^\d{4}-\d{2}$/.test(v.month),study:v=>isDate(v.date)&&typeof v.skill==='string'&&num(v.min)&&v.min<=600,stu:v=>typeof v.name==='string'&&v.name.length<=80,les:v=>isDate(v.date)&&typeof v.stu==='string'&&['planned','done','noshow','cancelled'].includes(v.status),fp:v=>typeof v.name==='string'&&v.name.length<=80&&(!v.ms||Array.isArray(v.ms))&&(!v.cr||Array.isArray(v.cr)),ft:v=>isDate(v.date)&&typeof v.fp==='string'&&num(v.min)&&v.min<=720,mkt:v=>/^\d{4}-\d{2}$/.test(v.m)&&!!v.c&&typeof v.c==='object'};
 const fixFp=o=>{if(o.k!=='fp')return o;const ok=x=>x&&typeof x==='object'&&!Array.isArray(x);o.ms=(Array.isArray(o.ms)?o.ms:[]).filter(ok).map(m=>({...m,id:typeof m.id==='string'&&m.id?m.id.slice(0,40):uid(),t:String(m.t||'Milestone').slice(0,120),amt:num(+m.amt)?+m.amt:0}));o.cr=(Array.isArray(o.cr)?o.cr:[]).filter(ok).map(c=>({...c,id:typeof c.id==='string'&&c.id?c.id.slice(0,40):uid(),t:String(c.t||'').slice(0,160),status:['asked','agreed','declined'].includes(c.status)?c.status:'asked'}));if(!ok(o.ho))o.ho={};return o};
 const clean=v=>{const o={};for(const[k,x]of Object.entries(v)){if(k==='t'||k==='gone')continue;o[k]=typeof x==='string'?x.slice(0,4000):x}if(o.name)o.name=str(o.name,200);if(o.url&&!/^https:\/\//.test(o.url))o.url='';return o};
 $('#restore').addEventListener('click',()=>{
@@ -2199,6 +2233,61 @@ function demandState(){const wk=monday(),f0=dkey(addDays(wk,-7)),f1=dkey(addDays
   const rates=ofKind('stu').map(s=>s.cur==='GHS'?(fx?(+s.rate||0)/fx:0):(+s.rate||0)).filter(r=>r>0),avg=rates.length?rates.reduce((a,c)=>a+c,0)/rates.length:0;
   return{hrs,cap,term,over:term&&cap>0&&hrs>=3&&hrs>cap*1.1,newRate:avg?Math.ceil(avg*1.25):null,maxLessons:Math.max(1,Math.floor(cap))}}
 function demandAdvice(d){return `Your lessons take about ${d.hrs.toFixed(1)} hours a week, more than the ${fmtH(d.cap)} your term budget gives income work. More students want you than you have hours, so change the price, not your hours: ${d.newRate?`charge new students $${d.newRate} an hour, about 25% more`:'raise your rate for new students by about 25%'}, move regular students to 4-lesson packages paid up front, keep term lessons to ${d.maxLessons} a week, and offer new students a place on a waitlist for the next break.`}
+/* ----- the road after January 2028, and savings goals ----- */
+const ROAD_START='2028-01';
+function roadCfg(){const r=cfg().road||{};const end=/^\d{4}-\d{2}$/.test(r.end||'')&&r.end>ROAD_START&&r.end<='2032-12'?r.end:'2028-12';return{end,target:Math.min(20000,Math.max(TARGET+100,+r.target||STRETCH))}}
+function roadSteps(){const{end,target}=roadCfg(),n=fcMonthsBetween(ROAD_START,end),g=Math.pow(target/TARGET,1/n),out=[];
+  for(let k=1;k<=n;k++)out.push([fcMonthAdd(ROAD_START,k),k===n?target:Math.round(TARGET*Math.pow(g,k)/10)*10]);return out}
+const planPath=()=>[...MONTHS.map((m,i)=>[m,PLANM[i]]),...roadSteps()];
+function planFor(m){const r=planPath().find(x=>x[0]===m);return r?r[1]:null}
+function roadSvg(){const P=planPath(),inc=incomeByMonth(),nowM=dkey().slice(0,7),{target}=roadCfg(),W=720,H=250,pl=44,pr=16,pt=18,pb=30;
+  const top=Math.ceil(Math.max(target,...P.map(p=>p[1]),...P.map(p=>inc[p[0]]||0))*1.08/250)*250,n=P.length;
+  const x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-v/top),st=top>2400?1000:top>1200?500:250;let g='';
+  for(let v=0;v<=top;v+=st)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#262a31"/><text x="${pl-8}" y="${(y(v)+4).toFixed(1)}" fill="#868d99" font-size="11" text-anchor="end">${v?(v>=1000?'$'+v/1000+'k':'$'+v):'0'}</text>`;
+  const gi=P.findIndex(p=>p[0]===ROAD_START);
+  g+=`<rect x="${x(gi).toFixed(1)}" y="${pt}" width="${(x(n-1)-x(gi)).toFixed(1)}" height="${H-pt-pb}" fill="rgba(233,185,73,.05)"/>`;
+  let d=`M${x(0).toFixed(1)} ${y(P[0][1]).toFixed(1)}`;for(let i=1;i<n;i++)d+=` H${x(i).toFixed(1)} V${y(P[i][1]).toFixed(1)}`;
+  g+=`<path d="${d}" fill="none" stroke="#7c8aa5" stroke-width="2"/>`;
+  const bw=Math.max(3,(W-pl-pr)/n*.42);P.forEach(([m],i)=>{const v=inc[m]||0;if(v&&m<=nowM)g+=`<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(0)-y(v)).toFixed(1)}" rx="2" fill="#e9b949"><title>${MON[+m.slice(5)-1]} ${m.slice(0,4)}: ${money(v)}</title></rect>`});
+  g+=`<circle cx="${x(gi).toFixed(1)}" cy="${y(TARGET).toFixed(1)}" r="4.5" fill="#e9b949"/><text x="${(x(gi)-8).toFixed(1)}" y="${(y(TARGET)-10).toFixed(1)}" fill="#f6d58a" font-size="12" text-anchor="end">${money(TARGET)} goal</text>`;
+  g+=`<circle cx="${x(n-1).toFixed(1)}" cy="${y(target).toFixed(1)}" r="4.5" fill="#f4f5f7"/><text x="${(x(n-1)-8).toFixed(1)}" y="${(y(target)-10).toFixed(1)}" fill="#f4f5f7" font-size="12" text-anchor="end">${money(target)}</text>`;
+  const every=n>30?6:3;P.forEach(([m],i)=>{if(i%every===0||i===n-1)g+=`<text x="${x(i).toFixed(1)}" y="${H-10}" fill="#868d99" font-size="11" text-anchor="middle">${MON[+m.slice(5)-1].slice(0,3)}${m.endsWith('-01')||i===0||i===n-1?" '"+m.slice(2,4):''}</text>`});
+  const ni=P.findIndex(p=>p[0]===nowM);if(ni>=0)g+=`<line x1="${x(ni).toFixed(1)}" x2="${x(ni).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="#4a5263" stroke-dasharray="3 4"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Your plan as steps: up to ${money(TARGET)} a month by January 2028, then up to ${money(target)} a month by ${MON[+roadCfg().end.slice(5)-1]} ${roadCfg().end.slice(0,4)}. Gold bars are what you earned.">${g}</svg>`}
+function roadText(){const S=roadSteps(),{end,target}=roadCfg(),first=S[0][1]-TARGET,last=S.length>1?S[S.length-1][1]-S[S.length-2][1]:first;
+  return `From ${money(TARGET)} in January 2028, the steps climb by about ${money(first)} a month at first and about ${money(last)} a month near the end, reaching ${money(target)} in ${MON[+end.slice(5)-1]} ${end.slice(0,4)}. Each step is a little bigger than the last, because rates, reviews and full days after graduation add up.`}
+function rRoad(){const R=roadCfg();['p-road','i-road'].forEach(id=>{const el=$('#'+id);if(el)el.innerHTML=roadSvg()});
+  const t=$('#p-road-t');if(t)t.textContent=roadText();
+  const e=$('#road-end'),g=$('#road-target');if(e&&document.activeElement!==e)e.value=R.end;if(g&&document.activeElement!==g)g.value=R.target;
+  const tb=$('#road-rows');if(tb)tb.innerHTML=roadSteps().map(([m,v],i,a)=>`<tr><td>${MON[+m.slice(5)-1]} ${m.slice(0,4)}</td><td>${money(v)}</td><td>+${money(v-(i?a[i-1][1]:TARGET))}</td></tr>`).join('');
+  const it=$('#i-road-t');if(it){const nowM=dkey().slice(0,7),pv=planFor(nowM);it.textContent=pv?`This month's step: ${money(pv)}. You have ${money(incomeByMonth()[nowM]||0)} so far.`:''}}
+document.addEventListener('submit',e=>{if(e.target.id!=='road-form')return;e.preventDefault();const end=$('#road-end').value,tg=Math.round(+$('#road-target').value);
+  if(!/^\d{4}-\d{2}$/.test(end)||end<='2028-01'){toast('Pick a month after January 2028.');return}if(end>'2032-12'){toast('Pick a month up to December 2032.');return}
+  if(!(tg>TARGET)){toast(`Pick an amount above ${money(TARGET)}.`);return}put('cfg',{...cfg(),road:{end,target:Math.min(20000,tg)}});toast('Road updated.')});
+/* savings goals: a cedi goal stays in cedis, so a fixed cedi price isn't moved by the exchange rate */
+const gMoney=(v,cur)=>cur==='GHS'?'GH₵'+Math.round(v||0).toLocaleString('en-US'):money(v);
+const gOther=(v,cur)=>{const f=cfg().fx;if(!f)return '';return cur==='GHS'?` (about ${money(v/f)})`:` (about GH₵${Math.round(v*f).toLocaleString('en-US')})`};
+function rGoals(){const L=$('#sg-list');if(!L)return;const G=ofKind('goal').sort((a,b)=>(a.saved>=a.amt)-(b.saved>=b.amt)||(a.t||0)-(b.t||0)),nowM=dkey().slice(0,7);
+  if(!G.length&&!$('#sg-name').value&&document.activeElement!==$('#sg-name'))$('#sg-name').value='Passport';
+  L.innerHTML=G.length?G.map(g=>{const left=Math.max(0,g.amt-(g.saved||0)),pc=Math.min(100,100*(g.saved||0)/g.amt),done=left<=0;
+    let when='';if(done)when='Ready. You have saved all of it.';else{const parts=[];
+      if(g.mo>0){const k=Math.ceil(left/g.mo);parts.push(`At ${gMoney(g.mo,g.cur)} a month, ready around ${MON[+fcMonthAdd(nowM,k).slice(5)-1]} ${fcMonthAdd(nowM,k).slice(0,4)}.`)}
+      if(g.by&&g.by>=nowM){const k=Math.max(1,fcMonthsBetween(nowM,g.by)+1);parts.push(`To have it by ${MON[+g.by.slice(5)-1]} ${g.by.slice(0,4)}, put aside about ${gMoney(Math.ceil(left/k),g.cur)} a month.`)}
+      else if(g.by)parts.push(`The date you set, ${MON[+g.by.slice(5)-1]} ${g.by.slice(0,4)}, has passed.`);
+      when=parts.join(' ')||'Add a monthly amount and I\'ll show when it\'s ready.'}
+    return `<li class="sg"><div class="row" style="justify-content:space-between"><b style="font-weight:600">${esc(g.name)}</b><span class="small"><b style="font-weight:600">${gMoney(g.saved||0,g.cur)}</b><span class="soft"> of ${gMoney(g.amt,g.cur)}${gOther(g.amt,g.cur)}</span></span></div><div class="bar" style="margin:8px 0"><i style="width:${pc.toFixed(1)}%;${done?'background:var(--ok)':''}"></i></div><p class="soft small" style="margin:0 0 8px">${when}</p>
+      <div class="row">${done?'':`<label class="small soft" style="display:flex;gap:8px;align-items:center">Add ${g.cur==='GHS'?'GH₵':'$'}<input type="number" class="sg-add" data-id="${esc(g.id)}" min="1" step="1" inputmode="decimal" style="width:110px" aria-label="Amount to add to ${esc(g.name)}"></label><button class="btn sm" type="button" data-sgadd="${esc(g.id)}">Save it</button>`}<button class="btn sm ghost" type="button" data-sgdel="${esc(g.id)}">Delete</button></div></li>`}).join(''):'<li class="soft small">No goals yet. Add your passport first: put in what it costs.</li>';
+  const sumU=G.reduce((s,g)=>s+(g.cur==='GHS'?(cfg().fx?(g.saved||0)/cfg().fx:0):(g.saved||0)),0),moU=G.filter(g=>(g.saved||0)<g.amt).reduce((s,g)=>s+(g.cur==='GHS'?(cfg().fx?(+g.mo||0)/cfg().fx:0):(+g.mo||0)),0);
+  const last=incomeByMonth()[monthsBack(nowM,2)[0]]||0;
+  $('#sg-sum').textContent=G.length?`${money(sumU)} saved`:'';
+  $('#sg-note').textContent=moU>0?`Your monthly amounts add up to ${money(moU)}${last?`, ${Math.round(100*moU/last)}% of last month's income`:''}.`+(G.some(g=>g.cur==='GHS')&&!cfg().fx?' Save your cedi rate in Settings to include cedi goals in the totals.':''):''}
+document.addEventListener('submit',e=>{if(e.target.id!=='sg-form')return;e.preventDefault();const name=$('#sg-name').value.trim().slice(0,60),amt=+$('#sg-amt').value,mo=+$('#sg-mo').value||0,by=$('#sg-by').value,cur=$('#sg-cur').value==='GHS'?'GHS':'USD';
+  if(!name){toast('Give the goal a name.');return}if(!(amt>0)||amt>=1e7){toast('Put in what it costs.');return}
+  put('g-'+uid(),{k:'goal',name,amt,cur,mo:Math.max(0,mo),by:/^\d{4}-\d{2}$/.test(by)?by:'',saved:0,dep:[]});['sg-name','sg-amt','sg-mo','sg-by'].forEach(i=>$('#'+i).value='');toast(`Goal added: ${name}.`)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sgadd]'),dl=e.target.closest('[data-sgdel]');
+  if(a){const id=a.dataset.sgadd,g=get(id),inp=[...document.querySelectorAll('.sg-add')].find(i=>i.dataset.id===id),x=+(inp&&inp.value);if(!g)return;if(!(x>0)||x>=1e7){toast('Put in the amount you set aside.');return}
+    const saved=Math.round(((g.saved||0)+x)*100)/100;put(id,{...g,saved,dep:[...(g.dep||[]),{d:dkey(),a:x}].slice(-60)});toast(saved>=g.amt?`${g.name}: you've saved all of it.`:`Saved ${gMoney(x,g.cur)} toward ${g.name}.`,()=>put(id,g))}
+  if(dl){const g=get(dl.dataset.sgdel);if(g)del(dl.dataset.sgdel,`Deleted ${g.name}.`)}});
 /* ----- insights ----- */
 const monthsBack=(m,n)=>{const out=[];let [y,mo]=m.split('-').map(Number);for(let i=0;i<n;i++){out.unshift(`${y}-${String(mo).padStart(2,'0')}`);mo--;if(!mo){mo=12;y--}}return out};
 const daysIn=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate();
