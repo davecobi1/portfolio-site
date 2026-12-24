@@ -1383,6 +1383,7 @@ function fbErr(code){code=String(code||'');
   if(/TOO_MANY_ATTEMPTS/.test(code))return 'Too many sign-in tries. Firebase has paused sign-in for this account for a while. Wait a few minutes and try again.';
   if(/INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code))return 'That email and password didn\'t work.';
   if(/USER_DISABLED/.test(code))return 'This account is turned off in Firebase.';
+  if(/API_KEY|API key|referer|referrer/i.test(code))return 'Firebase didn\'t accept this site\'s key. In Google Cloud, add this site\'s address to the key\'s allowed websites.';
   if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(code))return 'Email and password sign-in is turned off in Firebase Authentication.';
   return 'Sign-in failed ('+(code||'unknown')+').'}
 async function fbToken(force){if(!fbS)return null;if(!force&&fbS.tok&&Date.now()-fbS.at<50*60000)return fbS.tok;
