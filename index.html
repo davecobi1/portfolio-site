@@ -504,6 +504,19 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
 .visits i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--tint)}
 .visits b{font-weight:500}
 
+/* labs: projects playlist + coming soon */
+.labs-sub{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;position:relative}
+.labs-sub .mono{color:#a49c8e;text-transform:uppercase;letter-spacing:.08em}
+.labs-sub a{font-size:13.5px;color:#9fd6bd;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.labs-sub a:hover{color:#f6f1e7}
+.labs-sub a svg{width:14px;height:14px}
+.labs-sub + .vgrid{margin-top:18px}
+.vsoon{border-style:dashed}
+.vsoon:hover{transform:none;border-color:rgba(255,255,255,.1)}
+.vsoon-box{aspect-ratio:16/9;border-radius:13px;background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;gap:10px}
+.vsoon-box .mono{color:#bdb5a7;text-transform:uppercase;letter-spacing:.08em}
+.vsoon-dot{width:7px;height:7px;border-radius:50%;background:#9fd6bd;box-shadow:0 0 0 4px rgba(159,214,189,.15)}
+
 </style>
 </head>
 <body>
@@ -581,7 +594,7 @@ textarea.cf-in{min-height:160px;resize:vertical;line-height:1.55;padding-top:28p
 
 const DEFAULT = {
   _v: 2,
-  settings: { accent: '#1f5c46', builtVisible: 3, youtubeHandle: 'obislab', youtubeChannelId: '' },
+  settings: { accent: '#1f5c46', builtVisible: 3, youtubeHandle: 'obislab', youtubeChannelId: '', projectsPlaylist: 'PLI74jJuAgvzQ' },
   hero: {
     eyebrow: '',
     name: 'David Obi',
@@ -664,6 +677,7 @@ function toast(m, ms) { $$('.toast').forEach(x => x.remove()); const t = documen
 let S = clone(DEFAULT);
 let EDIT = false;
 let FEED = [];            // latest videos from the channel
+let PLAYLIST = [];        // videos in the channel's projects playlist (Obi's Labs section)
 let CHANNEL_ABOUT = '';   // the channel's own description, read live from YouTube
 let showAllBuilt = false;
 
@@ -728,6 +742,26 @@ function openVideos(list) {
   show(0); m.classList.add('open'); document.body.style.overflow = 'hidden';
 }
 function closeVideos() { $('#vmodal').classList.remove('open'); $('#vframe').src = ''; document.body.style.overflow = ''; }
+
+async function loadPlaylist() {
+  const pl = String(S.settings.projectsPlaylist || '').trim();
+  if (!/^(PL|UU|FL|OL)[\w-]{10,40}$/.test(pl)) return;
+  const tries = ['/.netlify/functions/youtube?playlist=' + encodeURIComponent(pl),
+    'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.youtube.com/feeds/videos.xml?playlist_id=' + pl)];
+  for (const url of tries) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(url, { signal: ctl.signal }); clearTimeout(tm);
+      if (!r.ok) continue;
+      const j = await r.json();
+      let vids = [];
+      if (Array.isArray(j.videos)) vids = j.videos;
+      else if (Array.isArray(j.items)) vids = j.items.map(it => ({ id: ytId(it.link) || String(it.guid || '').replace('yt:video:', ''), title: it.title, published: it.pubDate }));
+      vids = vids.filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.id));
+      if (vids.length) { PLAYLIST = vids; renderLabs(); return; }
+    } catch (e) { /* try the next source */ }
+  }
+}
 
 async function loadFeed() {
   const tries = ['/.netlify/functions/youtube'];
@@ -923,11 +957,15 @@ function renderWork() {
 function renderLabs() {
   const l = S.labs;
   const yt = safeUrl(S.links.youtube);
-  const latest = FEED.slice(0, 3);
+  const latest = PLAYLIST;
+  const plId = String(S.settings.projectsPlaylist || '').trim();
+  const plUrl = /^(PL|UU|FL|OL)[\w-]{10,40}$/.test(plId) ? 'https://www.youtube.com/playlist?list=' + plId : '';
+  const soon = `<div class="vcard vsoon"><div class="vsoon-box"><span class="vsoon-dot" aria-hidden="true"></span><span class="mono">Coming soon</span></div><div class="t">Vlogs &amp; journal</div><div class="d">Behind the builds</div></div>`;
   const about = (l.useChannelAbout !== false && CHANNEL_ABOUT && !EDIT)
     ? `<p class="lead labs-about">${esc(CHANNEL_ABOUT).replace(/\n+/g, '<br>')}</p>` : T('p', 'labs.body', 'lead');
-  const grid = latest.length
-    ? `<div class="vgrid" role="region" aria-label="Latest videos, scroll sideways for more" tabindex="0">${latest.map(v => `<div class="vcard">${mediaHTML([v], v.title).replace(/<div class="vbadge">.*?<\/div>/, '')}<div class="t">${esc(v.title)}</div><div class="d">${v.published ? esc(new Date(v.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</div></div>`).join('')}</div>`
+  const grid = (latest.length || plUrl)
+    ? `<div class="labs-sub"><span class="mono">Projects &amp; build walkthroughs</span>${plUrl ? `<a href="${esc(plUrl)}" target="_blank" rel="noopener">See the playlist ${ICON.arrow}</a>` : ''}</div>
+       <div class="vgrid" role="region" aria-label="Project videos, scroll sideways for more" tabindex="0">${latest.map(v => `<div class="vcard">${mediaHTML([v], v.title).replace(/<div class="vbadge">.*?<\/div>/, '')}<div class="t">${esc(v.title)}</div><div class="d">${v.published ? esc(new Date(v.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : ''}</div></div>`).join('')}${soon}</div>`
     : `${l.series.length ? `<div class="series">` : `<div class="series edit-only">`}${l.series.map((s, i) => `<div>${T('h4', `labs.series.${i}.title`)}${T('p', `labs.series.${i}.body`)}${tools('labs.series', i)}</div>`).join('')}</div>
        <div class="edit-only"><button type="button" class="add" onclick="addItem('labs.series')">+ Add a series</button></div>`;
   $('#labs').innerHTML = `
@@ -937,8 +975,9 @@ function renderLabs() {
     <div class="ed-panel edit-only">
       ${F('settings.youtubeHandle', 'Channel handle (without @)', 'obislab')}
       ${F('settings.youtubeChannelId', 'Channel ID, optional (starts with UC)', 'UC…')}
+      ${F('settings.projectsPlaylist', 'Projects playlist ID (the part after list= in the playlist link). Only these videos show here.', 'PL…')}
       <label class="chk"><input type="checkbox" data-k="labs.useChannelAbout"${l.useChannelAbout !== false ? ' checked' : ''}/> Show my channel’s own description from YouTube (the text above is used if YouTube can’t be reached)</label>
-      <span class="mono" style="color:#a49c8e">Your latest uploads show here automatically once the site is live.</span>
+      <span class="mono" style="color:#a49c8e">Videos from your projects playlist show here automatically once the site is live.</span>
     </div>`;
   observe();
 }
@@ -1408,7 +1447,7 @@ async function loadFromCloud() {
   await cvP;
   render();
   document.body.classList.remove('loading');
-  loadFeed();
+  loadFeed(); loadPlaylist();
 }
 
 render();

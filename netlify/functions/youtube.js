@@ -17,7 +17,31 @@ const json = (status, body, maxAge) => ({
   body
 });
 
-exports.handler = async () => {
+let plCache = {};
+
+// ?playlist=PL... returns only that playlist's public videos (used for the Obi's Labs section).
+async function playlistFeed(pl) {
+  const hit = plCache[pl];
+  if (hit && Date.now() - hit.at < 15 * 60 * 1000) return json(200, hit.body, 900);
+  try {
+    const xml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${pl}`)).text();
+    const videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
+      id: pick(e, /<yt:videoId>([^<]+)<\/yt:videoId>/),
+      title: decode(pick(e, /<title>([\s\S]*?)<\/title>/)),
+      published: pick(e, /<published>([^<]+)<\/published>/)
+    })).filter(v => /^[\w-]{11}$/.test(v.id));
+    const body = JSON.stringify({ playlist: pl, videos });
+    plCache[pl] = { at: Date.now(), body };
+    return json(200, body, 900);
+  } catch (err) {
+    if (hit) return json(200, hit.body, 300);
+    return json(502, JSON.stringify({ error: err.message }), 60);
+  }
+}
+
+exports.handler = async (event) => {
+  const pl = String((event && event.queryStringParameters && event.queryStringParameters.playlist) || '');
+  if (pl) return /^(PL|UU|FL|OL)[\w-]{10,40}$/.test(pl) ? playlistFeed(pl) : json(400, JSON.stringify({ error: 'bad playlist id' }), 60);
   if (cache.body && Date.now() - cache.at < 15 * 60 * 1000) return json(200, cache.body, 900);
   try {
     let id = cache.channelId, about = '';
